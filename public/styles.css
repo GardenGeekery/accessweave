@@ -1,0 +1,46 @@
+:root{--ink:#10231f;--muted:#4c625c;--teal:#0b6e63;--teal-bright:#0e8a7b;--paper:#fff;--soft:#eef6f4;--line:#d8e6e1;--warn:#9a6b00;--warn-bg:#fff8e6;--err:#b3261e;--err-bg:#fdf0ef;--pass:#0b6e63;--pass-bg:#e7f4f1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+a{color:inherit}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 14px;z-index:20;border:2px solid var(--teal)}
+.site-header{display:flex;align-items:center;justify-content:space-between;max-width:1060px;margin:auto;padding:22px 24px}
+.brand{font-weight:800;font-size:22px;letter-spacing:-.5px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--teal);color:#fff;font-weight:800}
+.brand-accent{color:var(--teal-bright)}
+nav{display:flex;gap:26px;font-size:14px;font-weight:600}nav a{text-decoration:none;color:var(--muted)}nav a:hover,nav a:focus-visible{color:var(--teal)}
+:focus-visible{outline:3px solid var(--teal-bright);outline-offset:2px}
+main{max-width:1060px;margin:auto;padding:0 24px}
+.hero{padding:56px 0 30px;max-width:760px}
+.eyebrow{color:var(--teal);font-weight:800;font-size:12px;letter-spacing:2px}
+h1{font-size:clamp(38px,6vw,62px);line-height:1.05;letter-spacing:-2px;margin:14px 0 18px}
+.lead{color:var(--muted);font-size:18px;max-width:620px}
+.scan-form{margin-top:26px}.scan-form label{font-weight:700;font-size:14px}
+.scan-row{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+.scan-row input{flex:1;min-width:240px;padding:14px 16px;border:2px solid var(--line);border-radius:12px;font:inherit}
+.scan-row input:focus{border-color:var(--teal)}
+.scan-row button{background:var(--teal);color:#fff;border:0;border-radius:12px;padding:14px 22px;font-weight:700;cursor:pointer}
+.scan-row button:hover{background:var(--teal-bright)}.scan-row button:disabled{opacity:.6;cursor:wait}
+.hint{color:var(--muted);font-size:13px;margin-top:8px}
+.text-btn{background:none;border:0;color:var(--teal);font-weight:700;cursor:pointer;padding:0;text-decoration:underline}
+#scanStatus{min-height:24px;color:var(--muted)}
+.result-card{border:1px solid var(--line);border-radius:16px;padding:26px;margin:14px 0 30px;background:#fff;box-shadow:0 14px 40px #0b3b3914}
+.result-card.error{border-color:#e5b4b0;background:var(--err-bg)}
+.result-meta{color:var(--muted);font-size:13px;word-break:break-all}
+.check-list{list-style:none;margin:18px 0 0;padding:0}
+.check{display:flex;gap:14px;padding:13px 0;border-top:1px solid var(--line)}
+.badge{font-size:11px;font-weight:800;letter-spacing:.6px;padding:4px 9px;border-radius:999px;height:fit-content;min-width:52px;text-align:center}
+.check.pass .badge{background:var(--pass-bg);color:var(--pass)}
+.check.warn .badge{background:var(--warn-bg);color:var(--warn)}
+.check.fail .badge{background:var(--err-bg);color:var(--err)}
+.detail{display:block;color:var(--muted);font-size:14px}
+.fix{display:block;font-size:14px;margin-top:3px}
+.wcag{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.note{color:var(--muted);font-size:13px;margin-top:18px}
+.section{padding:64px 0;border-top:1px solid var(--line)}
+.section.alt{background:var(--soft);margin:0 -24px;padding-left:24px;padding-right:24px;border-radius:16px}
+.section h2{font-size:clamp(28px,4vw,40px);letter-spacing:-1px;margin:0 0 18px}
+.section p{max-width:720px;color:var(--muted)}
+.section h3{margin:26px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:22px}
+.grid article{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff}
+.grid h3{margin:0 0 8px;font-size:17px}.grid p{margin:0;font-size:14px}
+footer{max-width:1060px;margin:auto;padding:34px 24px 60px;border-top:1px solid var(--line);display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;color:var(--muted);font-size:13px}
+@media(max-width:640px){nav{gap:16px}.scan-row{flex-direction:column}.scan-row button{width:100%}}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b3b39">
+<meta name="description" content="AccessWeave scans any public website for common accessibility problems — missing alt text, unlabelled forms, broken heading order — and explains each fix in plain English. Free, instant, no account.">
+<title>AccessWeave — Free Website Accessibility Checker</title>
+<link rel="canonical" href="https://accessweave.org/">
+<meta property="og:title" content="AccessWeave — Free Website Accessibility Checker">
+<meta property="og:description" content="Instant WCAG-oriented accessibility scans with plain-English fixes. No account, no sign-up.">
+<meta property="og:url" content="https://accessweave.org/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://accessweave.org/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://accessweave.org/#website","name":"AccessWeave","url":"https://accessweave.org/","description":"Free website accessibility checker with plain-English WCAG-oriented findings and fixes."},{"@type":"WebApplication","name":"AccessWeave Accessibility Checker","url":"https://accessweave.org/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is AccessWeave free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Scans are free, instant, and need no account or sign-up."}},{"@type":"Question","name":"Does passing AccessWeave mean my site is WCAG compliant?","acceptedAnswer":{"@type":"Answer","text":"No. Automated checks catch only part of WCAG (roughly the structural third). Contrast, keyboard navigation, and screen-reader behavior still need manual testing. AccessWeave tells you exactly what it did and did not check."}},{"@type":"Question","name":"What does the scan look at?","acceptedAnswer":{"@type":"Answer","text":"The page's HTML: language declaration, title, viewport zoom settings, image alt text, heading order, link and button names, form labels, iframe titles, duplicate IDs, landmark structure, and table headers."}},{"@type":"Question","name":"Do you store the sites I scan?","acceptedAnswer":{"@type":"Answer","text":"No. Pages are fetched for the scan and discarded; URLs and results are not stored."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <a class="brand" href="/" aria-label="AccessWeave home"><span class="brand-mark" aria-hidden="true">A</span>Access<span class="brand-accent">Weave</span></a>
+  <nav aria-label="Main navigation">
+    <a href="#checker">Checker</a><a href="#checks">What we check</a><a href="#limits">Limits</a><a href="#faq">FAQ</a>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero" id="checker">
+    <p class="eyebrow">FREE ACCESSIBILITY CHECKER</p>
+    <h1>Weave accessibility<br>into every page.</h1>
+    <p class="lead">Enter any public website. We scan its HTML for the structural problems that lock people out — missing alt text, unlabelled forms, skipped headings — and explain each fix in plain English.</p>
+    <form id="scanForm" class="scan-form">
+      <label for="scanUrl">Website URL</label>
+      <div class="scan-row">
+        <input id="scanUrl" name="url" type="text" inputmode="url" placeholder="yourwebsite.com" autocomplete="off" required>
+        <button type="submit" id="scanBtn">Scan for accessibility issues</button>
+      </div>
+      <p class="hint">No account. Nothing stored. Demo:
+        <button type="button" id="sampleBtn" class="text-btn">fill example.com</button>
+      </p>
+    </form>
+    <p id="scanStatus" role="status" aria-live="polite"></p>
+    <div id="results" hidden></div>
+  </section>
+
+  <section id="checks" class="section">
+    <h2>What the scan checks</h2>
+    <div class="grid">
+      <article><h3>Structure</h3><p>Page language, title, heading order and landmarks — the outline screen readers navigate by.</p></article>
+      <article><h3>Names &amp; labels</h3><p>Alt text, link and button names, form labels, iframe titles — every control needs a name a person can perceive.</p></article>
+      <article><h3>Keyboard hazards</h3><p>Positive <code>tabindex</code> values that scramble tab order, and zoom-blocking viewport settings.</p></article>
+      <article><h3>Validity traps</h3><p>Duplicate IDs that break label/ARIA wiring, and data tables without header cells.</p></article>
+    </div>
+  </section>
+
+  <section id="limits" class="section alt">
+    <h2>Honest limits</h2>
+    <p>Automated tools catch roughly a third of WCAG issues — mostly structural ones. AccessWeave reads your page's static HTML: JavaScript-rendered content, color contrast, focus order in practice, and screen-reader announcements still need hands-on testing (keyboard-only walkthroughs, a screen reader pass, tools like WAVE or axe for rendered pages). A clean AccessWeave scan is a good start, not a compliance certificate — and anyone selling you the second as the first isn't being straight with you.</p>
+  </section>
+
+  <section id="faq" class="section">
+    <h2>Questions</h2>
+    <h3>Is AccessWeave free?</h3>
+    <p>Yes. Scans are free, instant, and need no account or sign-up.</p>
+    <h3>Does passing mean my site is WCAG compliant?</h3>
+    <p>No. Automated checks catch only part of WCAG. Contrast, keyboard navigation, and screen-reader behavior still need manual testing. AccessWeave tells you exactly what it did and did not check.</p>
+    <h3>What does the scan look at?</h3>
+    <p>The page's HTML: language declaration, title, viewport zoom settings, image alt text, heading order, link and button names, form labels, iframe titles, duplicate IDs, landmark structure, and table headers.</p>
+    <h3>Do you store the sites I scan?</h3>
+    <p>No. Pages are fetched for the scan and discarded; URLs and results are not stored.</p>
+  </section>
+</main>
+<footer>
+  <span><strong>AccessWeave</strong> — accessibility, woven in.</span>
+  <span>Free scans · No accounts · Nothing stored</span>
+  <span>© <span id="year"></span> AccessWeave</span>
+</footer>
+<script src="/app.js" defer></script>
+</body>
+</html>
