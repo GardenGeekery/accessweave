@@ -23,6 +23,7 @@
     card.append(el('p', null, message));
     results.append(card);
   }
+  var lastScannedUrl = '';
   function render(data) {
     results.hidden = false;
     results.textContent = '';
@@ -52,6 +53,28 @@
     var cta = el('p', 'note');
     cta.textContent = 'Found issues worth fixing properly? That’s exactly the kind of upkeep we track over time — re-scan after each fix to watch the list shrink.';
     card.append(cta);
+    var saveRow = el('div', 'save-row');
+    var saveBtn = el('button', 'save-btn', 'Save shareable report');
+    saveBtn.type = 'button';
+    var saveNote = el('span', 'note', 'Saved reports expire after 90 days.');
+    saveBtn.addEventListener('click', async function () {
+      saveBtn.disabled = true;
+      try {
+        var r = await fetch('/api/scan?save=1&url=' + encodeURIComponent(lastScannedUrl));
+        var d = await r.json().catch(function () { return {}; });
+        if (!r.ok || !d.reportUrl) throw new Error(d.error || 'Could not save the report.');
+        saveNote.textContent = 'Report saved: ' + d.reportUrl;
+        var link = el('a', null, 'Open report');
+        link.href = d.reportUrl;
+        saveRow.append(link);
+      } catch (err) {
+        saveNote.textContent = err.message;
+      } finally {
+        saveBtn.disabled = false;
+      }
+    });
+    saveRow.append(saveBtn, saveNote);
+    card.append(saveRow);
     results.append(card);
     results.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -70,6 +93,7 @@
       var data = await r.json().catch(function () { return {}; });
       if (!r.ok) throw new Error(data.error || 'The scan failed. Try again.');
       status.textContent = '';
+      lastScannedUrl = url;
       render(data);
     } catch (err) {
       status.textContent = '';

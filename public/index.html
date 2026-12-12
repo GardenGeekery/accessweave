@@ -21,7 +21,7 @@
 <header class="site-header">
   <a class="brand" href="/" aria-label="AccessWeave home"><span class="brand-mark" aria-hidden="true">A</span>Access<span class="brand-accent">Weave</span></a>
   <nav aria-label="Main navigation">
-    <a href="#checker">Checker</a><a href="#checks">What we check</a><a href="#limits">Limits</a><a href="#faq">FAQ</a>
+    <a href="#checker">Checker</a><a href="#monitor">Monitoring</a><a href="#checks">What we check</a><a href="#limits">Limits</a><a href="#faq">FAQ</a>
   </nav>
 </header>
 <main id="main">
@@ -41,6 +41,32 @@
     </form>
     <p id="scanStatus" role="status" aria-live="polite"></p>
     <div id="results" hidden></div>
+  </section>
+
+  <section id="monitor" class="section">
+    <h2>Monitoring (early access)</h2>
+    <p>Join the monitoring list and we’ll re-scan your page on a schedule and email you when the accessibility summary changes — the same findings as above, watched over time. Email alerts activate when delivery is switched on; until then, signups are stored as pending (no spam, ever).</p>
+    <form id="monitorForm" class="monitor-form">
+      <div>
+        <label for="monitorUrl">Page to monitor</label>
+        <input id="monitorUrl" type="text" inputmode="url" placeholder="yourwebsite.com/pricing" required>
+      </div>
+      <div>
+        <label for="monitorEmail">Email for alerts</label>
+        <input id="monitorEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+      </div>
+      <button type="submit" id="monitorBtn">Join monitoring list</button>
+    </form>
+    <p id="monitorStatus" role="status" aria-live="polite"></p>
+    <details class="manage-box">
+      <summary>Already monitoring? Manage with your token</summary>
+      <div class="manage-row">
+        <label for="manageToken">Manage token (from your confirmation email)</label>
+        <input id="manageToken" type="password" autocomplete="off" placeholder="Paste token">
+        <button type="button" id="manageLoadBtn">Load my monitors</button>
+      </div>
+      <div id="manageList" aria-live="polite"></div>
+    </details>
   </section>
 
   <section id="checks" class="section">
@@ -76,5 +102,6 @@
   <span>© <span id="year"></span> AccessWeave</span>
 </footer>
 <script src="/app.js" defer></script>
+<script src="/monitor.js" defer></script>
 </body>
 </html>

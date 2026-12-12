@@ -43,4 +43,19 @@ h1{font-size:clamp(38px,6vw,62px);line-height:1.05;letter-spacing:-2px;margin:14
 .grid article{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff}
 .grid h3{margin:0 0 8px;font-size:17px}.grid p{margin:0;font-size:14px}
 footer{max-width:1060px;margin:auto;padding:34px 24px 60px;border-top:1px solid var(--line);display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;color:var(--muted);font-size:13px}
-@media(max-width:640px){nav{gap:16px}.scan-row{flex-direction:column}.scan-row button{width:100%}}
+.monitor-form{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin-top:16px}
+.monitor-form label{display:block;font-weight:700;font-size:13px;margin-bottom:5px}
+.monitor-form input{padding:12px 14px;border:2px solid var(--line);border-radius:10px;font:inherit;min-width:240px}
+.monitor-form button{background:var(--teal);color:#fff;border:0;border-radius:10px;padding:12px 20px;font-weight:700;cursor:pointer}
+.monitor-form button:hover{background:var(--teal-bright)}.monitor-form button:disabled{opacity:.6;cursor:wait}
+.manage-box{margin-top:22px;border:1px solid var(--line);border-radius:12px;padding:14px 18px;max-width:640px}
+.manage-box summary{font-weight:700;cursor:pointer}
+.manage-row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:12px}
+.manage-row input{padding:10px 12px;border:2px solid var(--line);border-radius:10px;font:inherit;flex:1;min-width:220px}
+.manage-row button{background:#fff;border:2px solid var(--teal);color:var(--teal);border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer}
+.monitor-row{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid var(--line);padding:10px 0;flex-wrap:wrap}
+.save-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.save-btn{background:#fff;border:2px solid var(--teal);color:var(--teal);border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer}
+.save-btn:hover{background:var(--teal);color:#fff}
+.mini{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;font-weight:600;cursor:pointer;font-size:13px}.mini:hover{border-color:var(--teal);color:var(--teal)}
+@media(max-width:640px){nav{gap:16px}.scan-row{flex-direction:column}.scan-row button{width:100%}.monitor-form{flex-direction:column;align-items:stretch}.monitor-form button{width:100%}}

@@ -128,13 +128,17 @@ export function extractFacts(html) {
     return { text: stripTags(m[1]), ariaLabel: attr(open, "aria-label") || attr(open, "title") };
   });
   const labelFors = new Set([...h.matchAll(/<label\b[^>]*\bfor\s*=\s*["']([^"']+)["']/gi)].map((m) => m[1]));
+  // Fields wrapped inside a <label>…</label> element are labelled too
+  // (common pattern that naive for/id checks miss — a false-positive source).
+  const labelRanges = [...h.matchAll(/<label\b[^>]*>([\s\S]*?)<\/label>/gi)].map((m) => [m.index, m.index + m[0].length]);
   const inputs = [...h.matchAll(/<(input|textarea|select)\b[^>]*>/gi)].map((m) => {
     const tag = m[0];
     const type = (attr(tag, "type") || (m[1].toLowerCase() === "input" ? "text" : m[1].toLowerCase())).toLowerCase();
+    const wrapped = labelRanges.some(([a, b]) => m.index > a && m.index < b);
     return {
       tag: m[1].toLowerCase(), type,
       id: attr(tag, "id"),
-      labelled: Boolean(attr(tag, "aria-label") || attr(tag, "aria-labelledby") || attr(tag, "title") || (attr(tag, "id") && labelFors.has(attr(tag, "id")))),
+      labelled: Boolean(attr(tag, "aria-label") || attr(tag, "aria-labelledby") || attr(tag, "title") || wrapped || (attr(tag, "id") && labelFors.has(attr(tag, "id")))),
     };
   }).filter((i) => !["hidden", "submit", "button", "image", "reset"].includes(i.type));
   const iframes = [...h.matchAll(/<iframe\b[^>]*>/gi)].map((m) => ({ title: attr(m[0], "title") }));
@@ -145,6 +149,15 @@ export function extractFacts(html) {
   const landmarks = {
     header: /<header\b/i.test(h), nav: /<nav\b/i.test(h), main: /<main\b/i.test(h), footer: /<footer\b/i.test(h),
   };
+  const blankTargets = [...h.matchAll(/<a\b[^>]*\btarget\s*=\s*["']?_blank["']?[^>]*>/gi)].filter((m) => {
+    const rel = (attr(m[0], "rel") || "").toLowerCase();
+    return !rel.includes("noopener");
+  }).length;
+  const placeholderLinks = links.filter((l) => !l.href || l.href === "#" || /^javascript:/i.test(l.href)).length;
+  const emptyHeadings = headings.filter((x) => !x.text).length;
+  const altTooLong = imgs.filter((t) => (attr(t, "alt") || "").length > 150).length;
+  const firstLinkHref = (links[0] || {}).href || "";
+  const hasSkipLink = /^#/.test(firstLinkHref);
   return {
     lang: attr(htmlTag, "lang"),
     title,
@@ -160,6 +173,11 @@ export function extractFacts(html) {
     tablesWithoutHeaders: tables.filter((t) => !t.hasTh).length,
     positiveTabindex,
     landmarks,
+    blankTargets,
+    placeholderLinks,
+    emptyHeadings,
+    altTooLong,
+    hasSkipLink,
   };
 }
 
@@ -209,6 +227,21 @@ export function runChecks(f) {
   add("table-headers", "Data tables have header cells", f.tablesWithoutHeaders === 0,
     f.tablesWithoutHeaders ? `${f.tablesWithoutHeaders} table(s) have no <th> cells.` : "Tables use header cells (or none found).",
     "Mark column/row headers with <th> so screen readers can announce them.", "1.3.1 Info and Relationships", "warn");
+  add("blank-target", "New-tab links are safe", f.blankTargets === 0,
+    f.blankTargets ? `${f.blankTargets} link(s) open a new tab without rel="noopener".` : "No unsafe target=_blank links found.",
+    "Add rel=\"noopener\" to target=\"_blank\" links so the new page can't script-control yours.", "4.1.2 Name, Role, Value", "warn");
+  add("placeholder-links", "No placeholder links", f.placeholderLinks === 0,
+    f.placeholderLinks ? `${f.placeholderLinks} link(s) point to "#" or javascript:.` : "No placeholder links found.",
+    "Point placeholder links at real destinations (or render them as disabled buttons).", "2.4.4 Link Purpose", "warn");
+  add("empty-headings", "No empty headings", f.emptyHeadings === 0,
+    f.emptyHeadings ? `${f.emptyHeadings} heading(s) have no text.` : "Every heading has text.",
+    "Give each heading real text or remove it — empty headings confuse navigation.", "1.3.1 Info and Relationships", "warn");
+  add("alt-length", "Alt text isn't overlong", f.altTooLong === 0,
+    f.altTooLong ? `${f.altTooLong} image(s) use alt text over 150 characters.` : "Alt texts are concise.",
+    "Keep alt text short; put long descriptions in nearby page text instead.", "1.1.1 Non-text Content", "warn");
+  add("skip-link", "Skip link present", f.hasSkipLink,
+    f.hasSkipLink ? "First link jumps into the page (skip link pattern)." : "No skip-to-content link found as the first link.",
+    "Add a visually-hidden 'Skip to main content' link as the first focusable element.", "2.4.1 Bypass Blocks", "warn");
   add("landmarks", "Landmark regions present", f.landmarks.main,
     `header:${f.landmarks.header ? "✓" : "—"} nav:${f.landmarks.nav ? "✓" : "—"} main:${f.landmarks.main ? "✓" : "—"} footer:${f.landmarks.footer ? "✓" : "—"}`,
     "Wrap primary content in <main> (and use <header>/<nav>/<footer>) so assistive tech can jump by region.", "1.3.1 Info and Relationships", "warn");
@@ -278,10 +311,170 @@ export async function scanUrl(rawUrl) {
   };
 }
 
-async function handleScan(request) {
+// ---------- Saved reports + monitors (Session 24) ----------
+async function sha256Hex(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+function randomToken(n = 32) {
+  const bytes = crypto.getRandomValues(new Uint8Array(n));
+  return [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+function randomId(prefix = "") {
+  return prefix + randomToken(6);
+}
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[m]));
+function pageResponse(html, status = 200) {
+  const headers = new Headers(SECURITY_HEADERS);
+  headers.set("content-type", "text/html; charset=utf-8");
+  headers.set("cache-control", "public, max-age=300");
+  return new Response(html, { status, headers });
+}
+function mailConfigured(env) {
+  return Boolean(env.RESEND_API_KEY && env.MAIL_FROM);
+}
+async function sendMail(env, { to, subject, text }) {
+  if (!mailConfigured(env)) return false;
+  try {
+    const r = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json" },
+      body: JSON.stringify({ from: env.MAIL_FROM, to: [to], subject, text }),
+      signal: AbortSignal.timeout(8000),
+    });
+    return r.ok;
+  } catch {
+    return false;
+  }
+}
+export async function saveReport(env, result) {
+  const id = randomId("r");
+  await env.DB.prepare("INSERT INTO scans (id, url, summary, checks, created_at) VALUES (?, ?, ?, ?, ?)")
+    .bind(id, result.checkedUrl, JSON.stringify(result.summary), JSON.stringify(result.checks), new Date().toISOString()).run();
+  return id;
+}
+export async function getReportRow(env, id) {
+  if (!/^r[0-9a-f]{6,24}$/.test(id)) return null;
+  return env.DB.prepare("SELECT id, url, summary, checks, created_at FROM scans WHERE id = ?").bind(id).first();
+}
+function reportPage(row) {
+  let summary = {}, checks = [];
+  try { summary = JSON.parse(row.summary); checks = JSON.parse(row.checks); } catch {}
+  const rows = checks.map((c) => `<li class="check ${esc(c.status)}"><span class="badge">${c.status === "pass" ? "PASS" : c.status === "warn" ? "WARN" : "FIX"}</span><span><strong>${esc(c.label)}</strong><span class="detail">${esc(c.detail)}</span>${c.fix ? `<span class="fix">Fix: ${esc(c.fix)}</span>` : ""}<span class="wcag">WCAG: ${esc(c.wcag || "")}</span></span></li>`).join("");
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accessibility report — ${esc(row.url)}</title><meta name="robots" content="noindex">
+<style>body{font-family:system-ui,sans-serif;color:#10231f;max-width:820px;margin:40px auto;padding:0 20px;line-height:1.6}h1{font-size:26px;word-break:break-all}.meta{color:#4c625c}.check-list{list-style:none;padding:0}.check{display:flex;gap:12px;padding:12px 0;border-top:1px solid #d8e6e1}.badge{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;height:fit-content;min-width:52px;text-align:center}.pass .badge{background:#e7f4f1;color:#0b6e63}.warn .badge{background:#fff8e6;color:#9a6b00}.fail .badge{background:#fdf0ef;color:#b3261e}.detail,.fix,.wcag{display:block;font-size:14px}.detail{color:#4c625c}@media print{body{margin:0}}</style></head>
+<body><p><a href="https://accessweave.org/">AccessWeave</a> report</p><h1>${esc(row.url)}</h1>
+<p class="meta">Scanned ${esc(row.created_at)} · ${summary.passed ?? "?"} passed · ${summary.warnings ?? "?"} warnings · ${summary.errors ?? "?"} fixes needed</p>
+<ul class="check-list">${rows}</ul>
+<p>Automated scans catch only part of WCAG — contrast, keyboard paths, and screen-reader behavior need manual testing.</p>
+<p><a href="https://accessweave.org/">Run your own scan at accessweave.org</a></p></body></html>`;
+  return pageResponse(html);
+}
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export async function createMonitor(request, env) {
+  let body;
+  try { body = await request.json(); } catch { return fail(400, "Invalid JSON body.", "INVALID_JSON"); }
+  const email = String(body.email || "").trim().toLowerCase();
+  if (!EMAIL_RE.test(email) || email.length > 254) return fail(400, "Enter a valid email address.", "INVALID_EMAIL");
+  let target;
+  try { target = parseTarget(body.url); } catch (e) { return fail(400, e.message, e.code || "INVALID_URL"); }
+  const token = randomToken(32);
+  const tokenHash = await sha256Hex(token);
+  const id = randomId("m");
+  await env.DB.prepare("INSERT INTO monitors (id, url, email, token_hash, status, created_at) VALUES (?, ?, ?, ?, 'pending', ?)")
+    .bind(id, target.href, email, tokenHash, new Date().toISOString()).run();
+  if (mailConfigured(env)) {
+    const confirmUrl = `https://accessweave.org/api/monitors/confirm?token=${token}`;
+    await sendMail(env, {
+      to: email,
+      subject: "Confirm your AccessWeave monitor",
+      text: `Confirm monitoring for ${target.href}:\n${confirmUrl}\n\nYou'll get an email when the accessibility summary changes. Unsubscribe anytime from the manage link in alert emails.`,
+    });
+    return json({ ok: true, status: "confirmation_sent" }, 201);
+  }
+  // Mail not switched on yet (owner adds RESEND_API_KEY + MAIL_FROM): the
+  // monitor is stored pending; we never return the raw token — it only
+  // ever travels by email once delivery is configured.
+  return json({ ok: true, status: "pending", message: "You're on the list. Email alerts activate when monitoring launches — we'll confirm your address then." }, 201);
+}
+export async function listMonitors(request, env) {
+  const auth = request.headers.get("authorization") || "";
+  const token = auth.replace(/^Bearer\s+/i, "");
+  if (!token) return fail(401, "Missing monitor token.", "UNAUTHORIZED");
+  const hash = await sha256Hex(token);
+  const me = await env.DB.prepare("SELECT email FROM monitors WHERE token_hash = ? LIMIT 1").bind(hash).first();
+  if (!me) return fail(401, "Unknown token.", "UNAUTHORIZED");
+  const rows = await env.DB.prepare("SELECT id, url, status, last_run_at, created_at FROM monitors WHERE email = ? ORDER BY created_at DESC").bind(me.email).all();
+  return json({ ok: true, email: me.email, monitors: rows.results || [] });
+}
+export async function manageMonitor(request, env, id) {
+  const auth = request.headers.get("authorization") || "";
+  const token = auth.replace(/^Bearer\s+/i, "");
+  if (!token) return fail(401, "Missing monitor token.", "UNAUTHORIZED");
+  const hash = await sha256Hex(token);
+  const me = await env.DB.prepare("SELECT email FROM monitors WHERE token_hash = ? LIMIT 1").bind(hash).first();
+  if (!me) return fail(401, "Unknown token.", "UNAUTHORIZED");
+  const row = await env.DB.prepare("SELECT id, status FROM monitors WHERE id = ? AND email = ?").bind(id, me.email).first();
+  if (!row) return fail(404, "Monitor not found.", "NOT_FOUND");
+  if (request.method === "DELETE") {
+    await env.DB.prepare("DELETE FROM monitors WHERE id = ?").bind(id).run();
+    return json({ ok: true, deleted: true });
+  }
+  let body = {};
+  try { body = await request.json(); } catch {}
+  const next = body.action === "pause" ? "paused" : body.action === "resume" ? "active" : null;
+  if (!next) return fail(400, "action must be pause or resume.", "INVALID_ACTION");
+  await env.DB.prepare("UPDATE monitors SET status = ? WHERE id = ?").bind(next, id).run();
+  return json({ ok: true, id, status: next });
+}
+export async function confirmMonitor(request, env) {
+  const token = new URL(request.url).searchParams.get("token") || "";
+  if (!token) return pageResponse("<h1>Missing token</h1><p>Use the full confirmation link from your email.</p>", 400);
+  const hash = await sha256Hex(token);
+  const row = await env.DB.prepare("SELECT id, status FROM monitors WHERE token_hash = ?").bind(hash).first();
+  if (!row) return pageResponse("<h1>Link not recognised</h1><p>This confirmation link is unknown or already used.</p>", 404);
+  await env.DB.prepare("UPDATE monitors SET status = 'active' WHERE id = ?").bind(row.id).run();
+  return pageResponse(`<h1>Monitoring active</h1><p>We'll scan your site regularly and email you when the accessibility summary changes. Manage or cancel anytime with your manage token.</p><p><a href="https://accessweave.org/">Back to AccessWeave</a></p>`);
+}
+async function runDueMonitors(env) {
+  const cutoff = new Date(Date.now() - 5 * 3600 * 1000).toISOString();
+  const due = await env.DB.prepare(
+    "SELECT id, url, email, last_signature FROM monitors WHERE status = 'active' AND (last_run_at IS NULL OR last_run_at < ?) ORDER BY last_run_at ASC LIMIT 20"
+  ).bind(cutoff).all();
+  for (const m of due.results || []) {
+    let signature = null;
+    try {
+      const result = await scanUrl(m.url);
+      signature = `${result.summary.errors}/${result.summary.warnings}/${result.summary.passed}`;
+      if (m.last_signature && m.last_signature !== signature && mailConfigured(env)) {
+        await sendMail(env, {
+          to: m.email,
+          subject: `Accessibility summary changed: ${m.url}`,
+          text: `Your monitored page ${m.url} changed since the last scan.\nBefore: errors/warnings/passed ${m.last_signature}\nNow: ${signature}\n\nRun a fresh scan: https://accessweave.org/#checker`,
+        });
+      }
+    } catch {}
+    await env.DB.prepare("UPDATE monitors SET last_run_at = ?, last_signature = ? WHERE id = ?")
+      .bind(new Date().toISOString(), signature || m.last_signature, m.id).run();
+  }
+  // Retention: saved reports older than 90 days are deleted.
+  const old = new Date(Date.now() - 90 * 86400000).toISOString();
+  await env.DB.prepare("DELETE FROM scans WHERE id IN (SELECT id FROM scans WHERE created_at < ? LIMIT 500)").bind(old).run().catch(() => {});
+}
+
+async function handleScan(request, env) {
   const { searchParams } = new URL(request.url);
   try {
     const result = await scanUrl(searchParams.get("url"));
+    if (searchParams.get("save") === "1" && env?.DB) {
+      try {
+        const reportId = await saveReport(env, result);
+        result.reportId = reportId;
+        result.reportUrl = `https://accessweave.org/r/${reportId}`;
+      } catch {}
+    }
     return json(result);
   } catch (e) {
     if (e instanceof TargetError) {
@@ -294,10 +487,32 @@ async function handleScan(request) {
 }
 
 export default {
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(runDueMonitors(env));
+  },
   async fetch(request, env) {
     const url = new URL(request.url);
     try {
-      if (url.pathname === "/api/scan" && request.method === "GET") return await handleScan(request);
+      if (url.pathname === "/api/scan" && request.method === "GET") return await handleScan(request, env);
+      if (url.pathname === "/api/monitors/confirm" && request.method === "GET") return await confirmMonitor(request, env);
+      if (url.pathname === "/api/monitors" && request.method === "POST") return await createMonitor(request, env);
+      if (url.pathname === "/api/monitors" && request.method === "GET") return await listMonitors(request, env);
+      const monMatch = /^\/api\/monitors\/([A-Za-z0-9_-]+)$/.exec(url.pathname);
+      if (monMatch && (request.method === "POST" || request.method === "DELETE")) {
+        return await manageMonitor(request, env, decodeURIComponent(monMatch[1]));
+      }
+      const repMatch = /^\/api\/reports\/([A-Za-z0-9_-]+)$/.exec(url.pathname);
+      if (repMatch && request.method === "GET") {
+        const row = await getReportRow(env, decodeURIComponent(repMatch[1]));
+        if (!row) return fail(404, "Report not found (they expire after 90 days).", "NOT_FOUND");
+        return json({ ok: true, id: row.id, url: row.url, summary: JSON.parse(row.summary), checks: JSON.parse(row.checks), createdAt: row.created_at });
+      }
+      const pageMatch = /^\/r\/([A-Za-z0-9_-]+)$/.exec(url.pathname);
+      if (pageMatch && request.method === "GET") {
+        const row = await getReportRow(env, decodeURIComponent(pageMatch[1]));
+        if (!row) return pageResponse("<h1>Report not found</h1><p>Saved reports expire after 90 days.</p>", 404);
+        return reportPage(row);
+      }
       if (!url.pathname.startsWith("/api/")) {
         if (!env.ASSETS) return json({ error: "Not found", code: "NOT_FOUND" }, 404);
         let assetRes = await env.ASSETS.fetch(request);
