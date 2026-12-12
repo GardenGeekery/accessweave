@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b3b39">
+<meta name="description" content="Alt text done right: what screen readers announce, when to leave alt empty, and the mistakes that actually block people. Includes a free checker for your own pages.">
+<title>Alt Text, Done Right — AccessWeave Guide</title>
+<link rel="canonical" href="https://accessweave.org/guides/alt-text/">
+<meta property="og:title" content="Alt Text, Done Right — AccessWeave Guide">
+<meta property="og:description" content="What screen readers announce, decorative vs meaningful images, and the fixes that matter.">
+<meta property="og:url" content="https://accessweave.org/guides/alt-text/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://accessweave.org/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Alt Text, Done Right","description":"How alt text works for screen reader users, when to mark an image decorative, and the common mistakes that block people.","url":"https://accessweave.org/guides/alt-text/","publisher":{"@type":"Organization","name":"AccessWeave","url":"https://accessweave.org/"},"isPartOf":{"@type":"WebSite","name":"AccessWeave","url":"https://accessweave.org/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does every image need alt text?","acceptedAnswer":{"@type":"Answer","text":"No. Meaningful images need alt text that conveys their purpose. Purely decorative images should have empty alt text (alt=\"\") so screen readers skip them. Missing alt attributes entirely are the problem — the reader may announce a filename or nothing useful."}},{"@type":"Question","name":"How long should alt text be?","acceptedAnswer":{"@type":"Answer","text":"Roughly one or two short sentences — about 150 characters. Longer descriptions belong in the surrounding page text. Alt text that starts with 'image of' or 'picture of' adds words without information, since the reader already announces that it's an image."}}]}]}</script>
+<style>.guide{max-width:760px;margin:0 auto;padding:48px 0 80px}.guide h1{font-size:clamp(32px,5vw,48px);letter-spacing:-1.5px;line-height:1.1;margin:14px 0 16px}.guide h2{font-size:26px;margin:38px 0 10px}.guide p,.guide li{color:#3d5750;line-height:1.75}.guide code{background:#eef6f4;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.92em}.examples{display:grid;gap:12px;margin:18px 0}.example{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}.example .bad{color:#b3261e;font-weight:700}.example .good{color:var(--teal);font-weight:700}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">A</span>Access<span class="brand-accent">Weave</span></a>
+  <nav aria-label="Main navigation"><a href="/">Checker</a><a href="/#pricing">Pricing</a></nav>
+</header>
+<main id="main" class="guide">
+<p class="eyebrow">ACCESSWEAVE GUIDE</p>
+<h1>Alt text, done right.</h1>
+<p>Alt text is the text alternative a screen reader announces in place of an image. When it's missing, people using screen readers get a filename, silence, or “image” — the content you meant to convey simply isn't there. When it's stuffed with keywords or starts with “image of”, it wastes their time. This page covers the middle: accurate, concise, purpose-first alt text.</p>
+
+<h2>The one rule that covers most cases</h2>
+<p>Ask: <strong>if this image vanished, what would a reader miss?</strong> If the answer is “nothing important” — a divider flourish, a background texture, a spacer — the image is decorative: give it <code>alt=""</code> so assistive tech skips it. If the answer is “the proof”, “the product”, “the chart's point” — write alt text that carries that information, in the same tone as the surrounding copy.</p>
+
+<h2>Examples</h2>
+<div class="examples">
+<div class="example"><p><span class="bad">✗ alt="IMG_2041.jpg"</span> — a filename tells a screen-reader user nothing.</p></div>
+<div class="example"><p><span class="bad">✗ alt="image of a red shoe product photo on white background for our online store sale"</span> — starts with filler, padded with keywords.</p></div>
+<div class="example"><p><span class="good">✓ alt="Red leather Chelsea boot, side view"</span> — what it is, the useful detail, nothing else.</p></div>
+<div class="example"><p><span class="good">✓ alt=""</span> on a decorative swirl divider — correctly silent.</p></div>
+<div class="example"><p><span class="good">✓ alt="Bar chart: support tickets fell 40% after the March release"</span> — the chart's conclusion, not its pixels.</p></div>
+</div>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Missing alt entirely.</strong> The single most common failure our scans find. Screen readers fall back to filenames or skip unpredictably.</li>
+<li><strong>“Image of…” / “Picture of…” prefixes.</strong> The reader already announces the element type. Start with the content.</li>
+<li><strong>Keyword stuffing.</strong> Alt text written for search engines, not people, reads like a chant and helps nobody.</li>
+<li><strong>Duplicating adjacent text.</strong> If the caption already says it, <code>alt=""</code> and let the caption do the work.</li>
+<li><strong>Empty alt on meaningful images.</strong> Reserve <code>alt=""</code> for decoration. An empty alt on a chart deletes the chart.</li>
+</ul>
+
+<h2>Check your own pages</h2>
+<p><a href="/">Run a free AccessWeave scan</a> — it counts missing alt attributes, flags overlong alt text (over ~150 characters usually belongs in page copy instead), and distinguishes decorative <code>alt=""</code> from missing alts. Automated checks catch structure; they can't judge whether your description is <em>good</em> — that read-through is still yours to do, ideally with an actual screen reader or a low-vision colleague.</p>
+
+<h2>Questions</h2>
+<h3>Does every image need alt text?</h3>
+<p>No. Meaningful images need alt text that conveys their purpose. Purely decorative images should have empty alt text (<code>alt=""</code>) so screen readers skip them. Missing alt attributes entirely are the problem — the reader may announce a filename or nothing useful.</p>
+<h3>How long should alt text be?</h3>
+<p>Roughly one or two short sentences — about 150 characters. Longer descriptions belong in the surrounding page text. Alt text that starts with “image of” or “picture of” adds words without information, since the reader already announces that it's an image.</p>
+</main>
+<footer>
+  <span><strong>AccessWeave</strong> — accessibility, woven in.</span>
+  <span>Free scans · No accounts · Nothing stored</span>
+  <span>© <span id="year"></span> AccessWeave</span>
+</footer>
+<script src="/app.js" defer></script>
+</body>
+</html>
