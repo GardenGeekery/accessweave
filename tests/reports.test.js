@@ -133,7 +133,7 @@ test('confirm activates; manage list/pause/delete are token-scoped', async () =>
   const bad = await listMonitors(new Request('https://accessweave.org/api/monitors'), { DB: db });
   assert.equal(bad.status, 401);
 
-  const confirmRes = await confirmMonitor(new Request('https://accessweave.org/api/monitors/confirm?token=' + token), { DB: db });
+  const confirmRes = await confirmMonitor(new Request('https://accessweave.org/api/monitors/confirm', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token }) }), { DB: db });
   assert.equal(confirmRes.status, 200);
   assert.equal(db.monitors.get('m-test-1').status, 'active');
 

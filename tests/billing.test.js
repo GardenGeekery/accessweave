@@ -64,6 +64,9 @@ test('reduceEvent maps the four lifecycle events', () => {
   assert.equal(reduceEvent({ type: 'customer.subscription.deleted', data: { object: { customer: 'cus_1' } } }).action, 'cancel');
   assert.equal(reduceEvent({ type: 'customer.subscription.updated', data: { object: { customer: 'cus_1', status: 'active', current_period_end: 1893456000, items: { data: [{ price: { id: 'price_pro' } }] } } } }).priceId, 'price_pro');
   assert.equal(reduceEvent({ type: 'ping' }).action, 'ignore');
+  // S30: partial refunds must NOT cancel entitlements; only full refunds do.
+  assert.equal(reduceEvent({ type: 'charge.refunded', data: { object: { customer: 'cus_1', amount: 1200, amount_refunded: 1200 } } }).action, 'cancel');
+  assert.equal(reduceEvent({ type: 'charge.refunded', data: { object: { customer: 'cus_1', amount: 1200, amount_refunded: 300 } } }).action, 'partial_refund');
 });
 
 test('checkout refuses cleanly when billing is not configured', async () => {
@@ -191,7 +194,9 @@ test('portal requires manage token; email alone cannot open it (S29)', async () 
 });
 
 test('refund reducer + rate limiter basics (S29)', async () => {
-  assert.equal(reduceEvent({ type: 'charge.refunded', data: { object: { customer: 'cus_9' } } }).action, 'cancel');
+  // S30: refund events without amount fields do NOT cancel (conservative);
+  // full-refund amounts are required for the cancel path (asserted above).
+  assert.equal(reduceEvent({ type: 'charge.refunded', data: { object: { customer: 'cus_9' } } }).action, 'partial_refund');
   const db = fakeDb();
   const req = new Request('https://accessweave.org/api/monitors', { headers: { 'cf-connecting-ip': '203.0.113.5', 'user-agent': 'test' } });
   for (let i = 0; i < 3; i++) assert.equal(await rateLimitHit(db, 'monitor:x', 3, 3600000), true);

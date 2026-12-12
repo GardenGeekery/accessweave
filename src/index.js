@@ -409,7 +409,7 @@ export async function createMonitor(request, env) {
     return json({ ok: true, status: "active", message: "Monitoring active on your plan." }, 201);
   }
   if (mailConfigured(env)) {
-    const confirmUrl = `https://accessweave.org/api/monitors/confirm?token=${token}`;
+    const confirmUrl = `https://accessweave.org/confirm.html#token=${token}`;
     await sendMail(env, {
       to: email,
       subject: "Confirm your AccessWeave monitor",
@@ -452,14 +452,20 @@ export async function manageMonitor(request, env, id) {
   await env.DB.prepare("UPDATE monitors SET status = ? WHERE id = ?").bind(next, id).run();
   return json({ ok: true, id, status: next });
 }
+// Confirmation tokens arrive in the URL FRAGMENT (#token=…) and are POSTed
+// in the body by the static /confirm.html page — tokens never appear in
+// request URLs, server logs, referrers, or browser history entries a
+// third party could read. (S30 leakage fix; GET ?token= is not accepted.)
 export async function confirmMonitor(request, env) {
-  const token = new URL(request.url).searchParams.get("token") || "";
-  if (!token) return pageResponse("<h1>Missing token</h1><p>Use the full confirmation link from your email.</p>", 400);
+  let body = {};
+  try { body = await request.json(); } catch { return fail(400, "Invalid JSON body.", "INVALID_JSON"); }
+  const token = String(body.token || "");
+  if (!token) return fail(400, "Missing token. Use the full confirmation link from your email.", "MISSING_TOKEN");
   const hash = await sha256Hex(token);
   const row = await env.DB.prepare("SELECT id, status FROM monitors WHERE token_hash = ?").bind(hash).first();
-  if (!row) return pageResponse("<h1>Link not recognised</h1><p>This confirmation link is unknown or already used.</p>", 404);
+  if (!row) return fail(404, "This confirmation link is unknown or already used.", "NOT_FOUND");
   await env.DB.prepare("UPDATE monitors SET status = 'active' WHERE id = ?").bind(row.id).run();
-  return pageResponse(`<h1>Monitoring active</h1><p>We'll scan your site regularly and email you when the accessibility summary changes. Manage or cancel anytime with your manage token.</p><p><a href="https://accessweave.org/">Back to AccessWeave</a></p>`);
+  return json({ ok: true, status: "active" });
 }
 async function runDueMonitors(env) {
   const cutoff = new Date(Date.now() - 5 * 3600 * 1000).toISOString();
@@ -520,7 +526,7 @@ export default {
       if (url.pathname === "/api/billing/checkout" && request.method === "POST") return await handleCheckout(request, env);
       if (url.pathname === "/api/billing/portal" && request.method === "POST") return await handlePortal(request, env);
       if (url.pathname === "/api/billing/webhook" && request.method === "POST") return await handleWebhook(request, env, { sendMail });
-      if (url.pathname === "/api/monitors/confirm" && request.method === "GET") return await confirmMonitor(request, env);
+      if (url.pathname === "/api/monitors/confirm" && request.method === "POST") return await confirmMonitor(request, env);
       if (url.pathname === "/api/monitors" && request.method === "POST") return await createMonitor(request, env);
       if (url.pathname === "/api/monitors" && request.method === "GET") return await listMonitors(request, env);
       const monMatch = /^\/api\/monitors\/([A-Za-z0-9_-]+)$/.exec(url.pathname);

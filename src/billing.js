@@ -107,8 +107,15 @@ export function reduceEvent(event) {
       return { action: "cancel", customerId: obj.customer || null, subscriptionId: obj.id || null };
     case "invoice.payment_succeeded":
       return { action: "mark_active", customerId: obj.customer || null, subscriptionId: obj.subscription || null };
-    case "charge.refunded":
-      return { action: "cancel", customerId: obj.customer || null, subscriptionId: obj.subscription || null, refund: true };
+    case "charge.refunded": {
+      // S30 correctness: only a FULL refund cancels entitlements. A partial
+      // refund (e.g. goodwill adjustment) must not nuke an otherwise paid
+      // subscription — Stripe's own subscription state remains authoritative.
+      const refunded = Number(obj.amount_refunded || 0);
+      const charged = Number(obj.amount || 0);
+      const full = charged > 0 && refunded >= charged;
+      return { action: full ? "cancel" : "partial_refund", customerId: obj.customer || null, subscriptionId: obj.subscription || null, refund: true, full };
+    }
     default:
       return { action: "ignore" };
   }
@@ -288,6 +295,10 @@ export async function handleWebhook(request, env, deps = {}) {
       }
       // Pause monitors while past due? Keep scanning but stop claiming active
       // status: entitlement (limitForSubscription) already treats past_due as 0.
+    } else if (reduced.action === "partial_refund") {
+      // Intentional no-op for entitlements: partial refunds don't change
+      // subscription state. (Recorded here so the behavior is explicit,
+      // not an oversight — a later full refund/cancel event still unwinds.)
     } else if (reduced.action === "cancel") {
       await env.DB.prepare("UPDATE subscriptions SET status = 'canceled', updated_at = ? WHERE customer_id = ?")
         .bind(new Date().toISOString(), reduced.customerId).run();
