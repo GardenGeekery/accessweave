@@ -1,4 +1,4 @@
-import { handleCheckout, handlePortal, handleWebhook, billingEnabled, getSubscriptionRow, limitForSubscription } from "./billing.js";
+import { handleCheckout, handlePortal, handleWebhook, billingEnabled, getSubscriptionRow, limitForSubscription, rateLimitHit, fingerprintFor } from "./billing.js";
 
 // AccessWeave Worker: static frontend (ASSETS) + GET /api/scan?url=...
 // Accessibility scan of a public page's HTML: fetch (SSRF-guarded, same
@@ -382,6 +382,10 @@ export async function createMonitor(request, env) {
   if (!EMAIL_RE.test(email) || email.length > 254) return fail(400, "Enter a valid email address.", "INVALID_EMAIL");
   let target;
   try { target = parseTarget(body.url); } catch (e) { return fail(400, e.message, e.code || "INVALID_URL"); }
+  const fp = await fingerprintFor(request, "monitor-create");
+  if (!(await rateLimitHit(env.DB, `monitor:${fp}`, 10, 3600 * 1000))) {
+    return fail(429, "You're adding monitors faster than we can confirm them — try again in a bit.", "RATE_LIMITED");
+  }
   // Entitlement (Session 25): billing on → active subscription activates
   // immediately (plan site limit applies); everyone else queues as pending
   // (1 free pending slot when billing is on, 3 while it's off — S24 behavior).

@@ -34,11 +34,13 @@
   var portalBtn = document.getElementById('portalBtn');
   if (portalBtn) portalBtn.addEventListener('click', async function () {
     var em = email();
-    if (!em) { setStatus('Enter the email you subscribed with.'); emailInput.focus(); return; }
+    var tokenEl = document.getElementById('manageToken');
+    var token = tokenEl ? tokenEl.value.trim() : '';
+    if (!token) { setStatus('Paste your manage token (from your confirmation email) into the Monitoring → Manage box above first — it authorizes the billing portal.'); if (tokenEl) tokenEl.focus(); return; }
     portalBtn.disabled = true;
     setStatus('Opening billing portal…');
     try {
-      var r = await fetch('/api/billing/portal', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: em }) });
+      var r = await fetch('/api/billing/portal', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + token }, body: JSON.stringify({ email: em }) });
       var data = await r.json().catch(function () { return {}; });
       if (!r.ok) { setStatus(data.error || 'No billing account found for that email yet.'); return; }
       location.href = data.url;

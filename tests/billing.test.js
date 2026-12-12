@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   verifyStripeSignature, buildCheckoutParams, tierForPrice, limitForSubscription,
-  reduceEvent, handleCheckout, handleWebhook, billingEnabled,
+  reduceEvent, handleCheckout, handlePortal, handleWebhook, billingEnabled, rateLimitHit,
 } from '../src/billing.js';
 
 const ENV = {
@@ -74,8 +74,10 @@ test('checkout refuses cleanly when billing is not configured', async () => {
 
 function fakeDb() {
   const subs = new Map();
+  const monitors = new Map();
+  const limits = new Map();
   return {
-    subs,
+    subs, monitors, limits,
     prepare(sql) {
       let args = [];
       const stmt = {
@@ -86,9 +88,24 @@ function fakeDb() {
             const r = [...subs.values()].find((s) => s.customer_id === args[0]);
             return r ? { email: r.email } : null;
           }
+          if (sql.includes('FROM monitors WHERE token_hash')) {
+            const r = [...monitors.values()].find((m) => m.token_hash === args[0]);
+            return r ? { email: r.email } : null;
+          }
+          if (sql.includes('SELECT count FROM rate_limits')) {
+            const r = limits.get(args[0]);
+            return r ? { count: r.count } : null;
+          }
           return null;
         },
         async run() {
+          if (sql.includes('INSERT INTO rate_limits')) {
+            const [key, resetIso, nowIso] = args;
+            const row = limits.get(key);
+            if (!row || row.reset_at <= nowIso) limits.set(key, { count: 1, reset_at: resetIso });
+            else row.count += 1;
+            return { success: true };
+          }
           if (sql.includes('INSERT INTO subscriptions')) {
             const [email, customer_id, subscription_id, price_id, tier, status, current_period_end] = args;
             const prev = subs.get(email) || {};
@@ -149,3 +166,36 @@ test('webhook: payment_failed marks past_due (entitlement drops to 0)', async ()
   assert.equal(db.subs.get('buyer@example.com').status, 'past_due');
   assert.equal(limitForSubscription(db.subs.get('buyer@example.com')), 0);
 });
+
+test('portal requires manage token; email alone cannot open it (S29)', async () => {
+  const db = fakeDb();
+  db.subs.set('buyer@example.com', { email: 'buyer@example.com', customer_id: 'cus_9', subscription_id: 'sub_1', price_id: 'price_pro', tier: 'pro', status: 'active', current_period_end: null });
+  const token = 'tok-portal-test-123';
+  const hash = await (async () => { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join(''); })();
+  db.monitors.set('m1', { email: 'buyer@example.com', token_hash: hash });
+  const env = { ...ENV, DB: db };
+  const noTok = await handlePortal(new Request('https://accessweave.org/api/billing/portal', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: 'buyer@example.com' }) }), env);
+  assert.equal(noTok.status, 401);
+  const badTok = await handlePortal(new Request('https://accessweave.org/api/billing/portal', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer wrong' }, body: JSON.stringify({ email: 'buyer@example.com' }) }), env);
+  assert.equal(badTok.status, 401);
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    if (String(url).includes('/v1/billing_portal/sessions')) return Response.json({ id: 'bps_1', url: 'https://billing.stripe.com/p/session/test' });
+    throw new Error('unexpected ' + url);
+  };
+  try {
+    const ok = await handlePortal(new Request('https://accessweave.org/api/billing/portal', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + token }, body: JSON.stringify({ email: 'buyer@example.com' }) }), env);
+    assert.equal(ok.status, 200);
+    assert.match((await ok.json()).url, /billing\.stripe\.com/);
+  } finally { globalThis.fetch = realFetch; }
+});
+
+test('refund reducer + rate limiter basics (S29)', async () => {
+  assert.equal(reduceEvent({ type: 'charge.refunded', data: { object: { customer: 'cus_9' } } }).action, 'cancel');
+  const db = fakeDb();
+  const req = new Request('https://accessweave.org/api/monitors', { headers: { 'cf-connecting-ip': '203.0.113.5', 'user-agent': 'test' } });
+  for (let i = 0; i < 3; i++) assert.equal(await rateLimitHit(db, 'monitor:x', 3, 3600000), true);
+  assert.equal(await rateLimitHit(db, 'monitor:x', 3, 3600000), false);
+  assert.ok(req);
+});
+

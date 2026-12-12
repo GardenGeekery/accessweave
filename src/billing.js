@@ -49,6 +49,10 @@ export function buildCheckoutParams({ email, tier, env, origin }) {
   return params;
 }
 
+async function sha256Hex(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
 async function hmacHex(secret, text) {
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(text));
@@ -103,6 +107,8 @@ export function reduceEvent(event) {
       return { action: "cancel", customerId: obj.customer || null, subscriptionId: obj.id || null };
     case "invoice.payment_succeeded":
       return { action: "mark_active", customerId: obj.customer || null, subscriptionId: obj.subscription || null };
+    case "charge.refunded":
+      return { action: "cancel", customerId: obj.customer || null, subscriptionId: obj.subscription || null, refund: true };
     default:
       return { action: "ignore" };
   }
@@ -165,6 +171,10 @@ export async function handleCheckout(request, env) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return failResp(400, "Enter a valid email address.", "INVALID_EMAIL");
   const tier = body.tier === "pro" ? "pro" : "starter";
   if (!tierEnabled(env, tier)) return failResp(503, `The ${tier} plan isn't configured yet.`, "PLAN_NOT_CONFIGURED");
+  const fp = await fingerprintFor(request, "checkout");
+  if (!(await rateLimitHit(env.DB, `checkout:${fp}`, 10, 3600 * 1000))) {
+    return failResp(429, "Too many checkout attempts — try again in a bit.", "RATE_LIMITED");
+  }
   const origin = new URL(request.url).origin;
   try {
     const session = await stripeApi(env, "POST", "/checkout/sessions", buildCheckoutParams({ email, tier, env, origin }));
@@ -174,12 +184,48 @@ export async function handleCheckout(request, env) {
   }
 }
 
+/** Per-IP-ish rate limiting for abuse-prone unauthenticated writes.
+ *  Key = sha256(bucket|fingerprint-ish string). Fail-open on DB errors
+ *  (availability), matching the existing limiter philosophy elsewhere. */
+export async function rateLimitHit(db, key, limit, windowMs) {
+  if (!db) return true;
+  try {
+    const now = Date.now();
+    const nowIso = new Date(now).toISOString();
+    const resetIso = new Date(now + windowMs).toISOString();
+    await db.prepare(
+      `INSERT INTO rate_limits (key, count, reset_at) VALUES (?, 1, ?)
+       ON CONFLICT(key) DO UPDATE SET
+         count = CASE WHEN rate_limits.reset_at <= ? THEN 1 ELSE rate_limits.count + 1 END,
+         reset_at = CASE WHEN rate_limits.reset_at <= ? THEN ? ELSE rate_limits.reset_at END`
+    ).bind(key, resetIso, nowIso, nowIso, resetIso).run();
+    const row = await db.prepare("SELECT count FROM rate_limits WHERE key = ?").bind(key).first();
+    return !row || row.count <= limit;
+  } catch {
+    return true;
+  }
+}
+export async function fingerprintFor(request, bucket) {
+  const ip = request.headers.get("cf-connecting-ip") || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const ua = request.headers.get("user-agent") || "";
+  const day = new Date().toISOString().slice(0, 10);
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`aw:${day}:${bucket}:${ip}|${ua}`));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 export async function handlePortal(request, env) {
   if (!billingEnabled(env)) return failResp(503, "Billing isn't switched on yet.", "BILLING_NOT_CONFIGURED");
-  let body;
-  try { body = await request.json(); } catch { return failResp(400, "Invalid JSON body.", "INVALID_JSON"); }
-  const email = String(body.email || "").trim().toLowerCase();
-  const sub = await getSubscriptionRow(env.DB, email);
+  // Authorization (S29 review): the Customer Portal can change payment
+  // methods and cancel — email-only identification is NOT sufficient.
+  // Require the monitor manage token (sent only to the verified inbox):
+  // Bearer <token> → sha256 → monitors.token_hash → email → customer.
+  const auth = request.headers.get("authorization") || "";
+  const token = auth.replace(/^Bearer\s+/i, "").trim();
+  if (!token) return failResp(401, "Send your manage token (Authorization: Bearer …) — it was emailed when you confirmed monitoring.", "UNAUTHORIZED");
+  const tokenHash = await sha256Hex(token);
+  const me = await env.DB.prepare("SELECT email FROM monitors WHERE token_hash = ? LIMIT 1").bind(tokenHash).first().catch(() => null);
+  if (!me) return failResp(401, "Unknown manage token.", "UNAUTHORIZED");
+  const sub = await getSubscriptionRow(env.DB, me.email);
   if (!sub?.customer_id) return failResp(404, "No billing account for that email yet — subscribe first.", "NO_CUSTOMER");
   try {
     const params = new URLSearchParams();
