@@ -1,3 +1,5 @@
+import { handleCheckout, handlePortal, handleWebhook, billingEnabled, getSubscriptionRow, limitForSubscription } from "./billing.js";
+
 // AccessWeave Worker: static frontend (ASSETS) + GET /api/scan?url=...
 // Accessibility scan of a public page's HTML: fetch (SSRF-guarded, same
 // hardening pattern as SiteSerf's checker), extract structural facts,
@@ -380,11 +382,28 @@ export async function createMonitor(request, env) {
   if (!EMAIL_RE.test(email) || email.length > 254) return fail(400, "Enter a valid email address.", "INVALID_EMAIL");
   let target;
   try { target = parseTarget(body.url); } catch (e) { return fail(400, e.message, e.code || "INVALID_URL"); }
+  // Entitlement (Session 25): billing on → active subscription activates
+  // immediately (plan site limit applies); everyone else queues as pending
+  // (1 free pending slot when billing is on, 3 while it's off — S24 behavior).
+  let status = "pending";
+  let cap = 3;
+  if (billingEnabled(env)) {
+    const sub = await getSubscriptionRow(env.DB, email);
+    const lim = limitForSubscription(sub);
+    if (lim > 0) { cap = lim; status = "active"; } else { cap = 1; }
+  }
+  const existing = await env.DB.prepare("SELECT COUNT(*) AS n FROM monitors WHERE email = ?").bind(email).first().catch(() => null);
+  if ((existing?.n || 0) >= cap) {
+    return fail(402, status === "active" ? "Your plan's site limit is reached — upgrade or remove a monitor." : "Free monitors are limited to one pending site. Subscribe to monitor more.", "PLAN_LIMIT");
+  }
   const token = randomToken(32);
   const tokenHash = await sha256Hex(token);
   const id = randomId("m");
-  await env.DB.prepare("INSERT INTO monitors (id, url, email, token_hash, status, created_at) VALUES (?, ?, ?, ?, 'pending', ?)")
-    .bind(id, target.href, email, tokenHash, new Date().toISOString()).run();
+  await env.DB.prepare("INSERT INTO monitors (id, url, email, token_hash, status, created_at) VALUES (?, ?, ?, ?, ?, ?)")
+    .bind(id, target.href, email, tokenHash, status, new Date().toISOString()).run();
+  if (status === "active") {
+    return json({ ok: true, status: "active", message: "Monitoring active on your plan." }, 201);
+  }
   if (mailConfigured(env)) {
     const confirmUrl = `https://accessweave.org/api/monitors/confirm?token=${token}`;
     await sendMail(env, {
@@ -494,6 +513,9 @@ export default {
     const url = new URL(request.url);
     try {
       if (url.pathname === "/api/scan" && request.method === "GET") return await handleScan(request, env);
+      if (url.pathname === "/api/billing/checkout" && request.method === "POST") return await handleCheckout(request, env);
+      if (url.pathname === "/api/billing/portal" && request.method === "POST") return await handlePortal(request, env);
+      if (url.pathname === "/api/billing/webhook" && request.method === "POST") return await handleWebhook(request, env, { sendMail });
       if (url.pathname === "/api/monitors/confirm" && request.method === "GET") return await confirmMonitor(request, env);
       if (url.pathname === "/api/monitors" && request.method === "POST") return await createMonitor(request, env);
       if (url.pathname === "/api/monitors" && request.method === "GET") return await listMonitors(request, env);
