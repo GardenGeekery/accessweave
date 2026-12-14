@@ -18,11 +18,5 @@
       "database_id": "477d607a-39f9-45b8-8ac9-d3d15db69785",
       "migrations_dir": "migrations"
     }
-  ],
-  "triggers": {
-    "crons": ["0 */6 * * *"]
-  },
-  "vars": {
-    "MAIL_FROM": ""
-  }
+  ]
 }

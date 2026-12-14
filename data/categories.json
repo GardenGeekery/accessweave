@@ -1,0 +1,15 @@
+[
+  { "id": "healthcare", "name": "Healthcare & clinics", "short": "Free clinics, community health centers, insurance programs and patient navigation." },
+  { "id": "dental", "name": "Dental care", "short": "Donated dental care, dental schools and low-cost clinic options." },
+  { "id": "vision-hearing", "name": "Vision & hearing", "short": "Eye exams, glasses, hearing aids and communication support." },
+  { "id": "prescriptions", "name": "Prescriptions & copays", "short": "Patient assistance programs, copay foundations and medicine discounts." },
+  { "id": "mental-health", "name": "Mental health", "short": "Crisis lines, treatment referrals, peer support and counseling." },
+  { "id": "benefits", "name": "Benefits & money", "short": "Disability benefits, benefit screening, grants and financial aid." },
+  { "id": "food-utilities", "name": "Food & utilities", "short": "Food assistance, food banks, heating and energy help." },
+  { "id": "housing", "name": "Housing", "short": "Rental help, home repair, fair housing and aging in place." },
+  { "id": "transportation", "name": "Transportation", "short": "Medical rides, paratransit rights and accessible transit." },
+  { "id": "employment", "name": "Education & employment", "short": "Vocational rehabilitation, accommodations and job training." },
+  { "id": "equipment-funding", "name": "Equipment & funding", "short": "Assistive technology programs, reused equipment and funding paths." },
+  { "id": "legal-rights", "name": "Legal rights", "short": "Protection and advocacy, independent living and discrimination help." },
+  { "id": "caregiving-aging", "name": "Caregiving & aging", "short": "Area Agencies on Aging, caregiver support and community services." }
+]

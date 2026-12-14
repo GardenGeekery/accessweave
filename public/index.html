@@ -2,152 +2,164 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b3b39">
-<meta name="description" content="AccessWeave scans any public website for common accessibility problems — missing alt text, unlabelled forms, broken heading order — and explains each fix in plain English. Free, instant, no account.">
-<title>AccessWeave — Free Website Accessibility Checker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AccessWeave — find assistance, services, equipment and assistive technology</title>
+<meta name="description" content="Free resource finder for healthcare, dental care, prescriptions, benefits, housing, transportation, equipment and open-source assistive technology. No account needed.">
 <link rel="canonical" href="https://accessweave.org/">
-<meta property="og:title" content="AccessWeave — Free Website Accessibility Checker">
-<meta property="og:description" content="Instant WCAG-oriented accessibility scans with plain-English fixes. No account, no sign-up.">
-<meta property="og:url" content="https://accessweave.org/">
+<meta property="og:title" content="AccessWeave — find assistance, services, equipment and assistive technology">
+<meta property="og:description" content="Free resource finder for healthcare, dental care, prescriptions, benefits, housing, transportation, equipment and open-source assistive technology. No account needed.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://accessweave.org/og.png">
+<meta property="og:url" content="https://accessweave.org/">
+<meta name="theme-color" content="#fbfaf7">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://accessweave.org/#website","name":"AccessWeave","url":"https://accessweave.org/","description":"Free website accessibility checker with plain-English WCAG-oriented findings and fixes."},{"@type":"WebApplication","name":"AccessWeave Accessibility Checker","url":"https://accessweave.org/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is AccessWeave free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Scans are free, instant, and need no account or sign-up."}},{"@type":"Question","name":"Does passing AccessWeave mean my site is WCAG compliant?","acceptedAnswer":{"@type":"Answer","text":"No. Automated checks catch only part of WCAG (roughly the structural third). Contrast, keyboard navigation, and screen-reader behavior still need manual testing. AccessWeave tells you exactly what it did and did not check."}},{"@type":"Question","name":"What does the scan look at?","acceptedAnswer":{"@type":"Answer","text":"The page's HTML: language declaration, title, viewport zoom settings, image alt text, heading order, link and button names, form labels, iframe titles, duplicate IDs, landmark structure, and table headers."}},{"@type":"Question","name":"Do you store the sites I scan?","acceptedAnswer":{"@type":"Answer","text":"No. Pages are fetched for the scan and discarded; URLs and results are not stored."}}]}]}</script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to main content</a>
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header">
-  <a class="brand" href="/" aria-label="AccessWeave home"><span class="brand-mark" aria-hidden="true">A</span>Access<span class="brand-accent">Weave</span></a>
-  <nav aria-label="Main navigation">
-    <a href="#checker">Checker</a><a href="#monitor">Monitoring</a><a href="#pricing">Pricing</a><a href="#checks">What we check</a><a href="#limits">Limits</a><a href="#faq">FAQ</a>
-  </nav>
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M3 17c4-9 7-9 11 0s7 9 11 0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="14" cy="9" r="2" fill="currentColor"/></svg><span>AccessWeave</span></a>
+    <nav class="main-nav" aria-label="Main"><a href="/resources/">Find help</a><a href="/diy/">DIY & tech</a><a href="/sources/">Data & sources</a><a href="/about/">About</a></nav>
+  </div>
 </header>
 <main id="main">
-  <section class="hero" id="checker">
-    <p class="eyebrow">FREE ACCESSIBILITY CHECKER</p>
-    <h1>Weave accessibility<br>into every page.</h1>
-    <p class="lead">Enter any public website. We scan its HTML for the structural problems that lock people out — missing alt text, unlabelled forms, skipped headings — and explain each fix in plain English.</p>
-    <form id="scanForm" class="scan-form">
-      <label for="scanUrl">Website URL</label>
-      <div class="scan-row">
-        <input id="scanUrl" name="url" type="text" inputmode="url" placeholder="yourwebsite.com" autocomplete="off" required>
-        <button type="submit" id="scanBtn">Scan for accessibility issues</button>
+
+<section class="hero">
+  <div class="wrap narrow">
+    <p class="kicker">Free resource discovery</p>
+    <h1>Find help that actually exists.</h1>
+    <p class="lede">Describe what you need in ordinary words. AccessWeave points you to healthcare, dental care, prescription help, benefits, housing, transportation, equipment and open-source assistive technology &mdash; with the source and verification status on every listing.</p>
+    <form class="finder-form" action="/finder/" method="get">
+      <label for="home-need">What do you need help with?</label>
+      <textarea id="home-need" name="q" rows="3" placeholder="I need dental work but I have very little money."></textarea>
+      <div class="finder-row">
+        <div class="field"><label for="home-state">State (optional)</label><select id="home-state" name="state"><option value="">Anywhere in the US</option><option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="DC">District of Columbia</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="HI">Hawaii</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option><option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="OH">Ohio</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option><option value="TN">Tennessee</option><option value="TX">Texas</option><option value="UT">Utah</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option><option value="WY">Wyoming</option></select></div>
+        <button class="button" type="submit">Find resources</button>
       </div>
-      <p class="hint">No account. Nothing stored. Demo:
-        <button type="button" id="sampleBtn" class="text-btn">fill example.com</button>
-        · <a href="/r/r7a751601d0a8">See a real sample report</a> (siteserf.com, saved scan)
-      </p>
     </form>
-    <p id="scanStatus" role="status" aria-live="polite"></p>
-    <div id="results" hidden></div>
-  </section>
+    <p class="small">No account. No diagnosis required. Your search runs in your browser and is not saved.</p>
+  </div>
+</section>
 
-  <section id="monitor" class="section">
-    <h2>Monitoring (early access)</h2>
-    <p>Join the monitoring list and we’ll re-scan your page on a schedule and email you when the accessibility summary changes — the same findings as above, watched over time. Email alerts activate when delivery is switched on; until then, signups are stored as pending (no spam, ever).</p>
-    <form id="monitorForm" class="monitor-form">
-      <div>
-        <label for="monitorUrl">Page to monitor</label>
-        <input id="monitorUrl" type="text" inputmode="url" placeholder="yourwebsite.com/pricing" required>
-      </div>
-      <div>
-        <label for="monitorEmail">Email for alerts</label>
-        <input id="monitorEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
-      </div>
-      <button type="submit" id="monitorBtn">Join monitoring list</button>
-    </form>
-    <p id="monitorStatus" role="status" aria-live="polite"></p>
-    <details class="manage-box">
-      <summary>Already monitoring? Manage with your token</summary>
-      <div class="manage-row">
-        <label for="manageToken">Manage token (from your confirmation email)</label>
-        <input id="manageToken" type="password" autocomplete="off" placeholder="Paste token">
-        <button type="button" id="manageLoadBtn">Load my monitors</button>
-      </div>
-      <div id="manageList" aria-live="polite"></div>
-    </details>
-  </section>
-
-  <section id="pricing" class="section">
-    <h2>Pricing</h2>
-    <p>Scans and saved reports are free. Paid plans add scheduled monitoring: we re-scan your pages every 6 hours and email you only when the accessibility summary changes.</p>
-    <div class="grid pricing-grid">
-      <article class="price-card">
-        <h3>Free</h3>
-        <p class="price">$0</p>
-        <ul>
-          <li>Unlimited instant scans</li>
-          <li>Saved shareable reports (90 days)</li>
-          <li>Monitoring waitlist (1 pending site)</li>
-        </ul>
-      </article>
-      <article class="price-card featured">
-        <h3>Starter</h3>
-        <p class="price">$12<span>/mo</span></p>
-        <ul>
-          <li>1 monitored site, scanned every 6 hours</li>
-          <li>Change alerts by email</li>
-          <li>Pause/resume anytime</li>
-        </ul>
-        <button type="button" class="plan-btn" data-tier="starter">Start Starter</button>
-      </article>
-      <article class="price-card">
-        <h3>Pro</h3>
-        <p class="price">$29<span>/mo</span></p>
-        <ul>
-          <li>10 monitored sites</li>
-          <li>Change alerts by email</li>
-          <li>For agencies &amp; multi-site owners</li>
-        </ul>
-        <button type="button" class="plan-btn" data-tier="pro">Start Pro</button>
-      </article>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>Browse by need</h2><p>Every category links to real programs or projects, not ads.</p></div>
+    <div class="topic-grid">
+      <a class="topic" href="/resources/?category=healthcare"><h3>Healthcare &amp; clinics</h3><p>Free clinics, community health centers, insurance programs and patient navigation.</p></a>
+<a class="topic" href="/resources/?category=dental"><h3>Dental care</h3><p>Donated dental care, dental schools and low-cost clinic options.</p></a>
+<a class="topic" href="/resources/?category=vision-hearing"><h3>Vision &amp; hearing</h3><p>Eye exams, glasses, hearing aids and communication support.</p></a>
+<a class="topic" href="/resources/?category=prescriptions"><h3>Prescriptions &amp; copays</h3><p>Patient assistance programs, copay foundations and medicine discounts.</p></a>
+<a class="topic" href="/resources/?category=mental-health"><h3>Mental health</h3><p>Crisis lines, treatment referrals, peer support and counseling.</p></a>
+<a class="topic" href="/resources/?category=benefits"><h3>Benefits &amp; money</h3><p>Disability benefits, benefit screening, grants and financial aid.</p></a>
+<a class="topic" href="/resources/?category=food-utilities"><h3>Food &amp; utilities</h3><p>Food assistance, food banks, heating and energy help.</p></a>
+<a class="topic" href="/resources/?category=housing"><h3>Housing</h3><p>Rental help, home repair, fair housing and aging in place.</p></a>
+<a class="topic" href="/resources/?category=transportation"><h3>Transportation</h3><p>Medical rides, paratransit rights and accessible transit.</p></a>
+<a class="topic" href="/resources/?category=employment"><h3>Education &amp; employment</h3><p>Vocational rehabilitation, accommodations and job training.</p></a>
+<a class="topic" href="/resources/?category=equipment-funding"><h3>Equipment &amp; funding</h3><p>Assistive technology programs, reused equipment and funding paths.</p></a>
+<a class="topic" href="/resources/?category=legal-rights"><h3>Legal rights</h3><p>Protection and advocacy, independent living and discrimination help.</p></a>
+<a class="topic" href="/resources/?category=caregiving-aging"><h3>Caregiving &amp; aging</h3><p>Area Agencies on Aging, caregiver support and community services.</p></a>
     </div>
-    <div class="billing-row">
-      <label for="billingEmail">Email for billing</label>
-      <input id="billingEmail" type="email" autocomplete="email" placeholder="you@example.com">
-      <button type="button" id="portalBtn" class="save-btn">Manage my subscription</button>
-      <span class="note">Portal access uses your manage token (Monitoring section above) — we never open billing by email alone.</span>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <div class="section-head"><h2>A few places to start</h2><p>These are national programs or directories that serve people in every state.</p></div>
+    <div class="card-grid"><article class="card">
+  <p class="kicker">Healthcare &amp; clinics</p>
+  <h3><a href="undefined">HRSA Health Center Finder</a></h3>
+  <p>Find federally funded community health centers that offer primary care on a sliding fee scale, including to people without insurance.</p>
+  <p class="card-meta"><span class="verify verify-official">Official source &middot; checked 2026-12-14</span><span class="cost">Sliding fee scale based on income</span></p>
+</article>
+<article class="card">
+  <p class="kicker">Healthcare &amp; clinics</p>
+  <h3><a href="undefined">211</a></h3>
+  <p>A free phone and web referral service for local help with health care, food, housing, utilities and crises.</p>
+  <p class="card-meta"><span class="verify verify-official">Official source &middot; checked 2026-12-14</span><span class="cost">Free</span></p>
+</article>
+<article class="card">
+  <p class="kicker">Prescriptions &amp; copays</p>
+  <h3><a href="undefined">NeedyMeds</a></h3>
+  <p>A free database of patient assistance programs, copay cards, free clinics and drug discount information.</p>
+  <p class="card-meta"><span class="verify verify-official">Official source &middot; checked 2026-12-14</span><span class="cost">Free to search; program assistance varies</span></p>
+</article>
+<article class="card">
+  <p class="kicker">Dental care</p>
+  <h3><a href="undefined">Dental Lifeline Network</a></h3>
+  <p>Donated dental care through volunteer dentists for older adults, people with disabilities and people who are medically fragile and cannot afford care.</p>
+  <p class="card-meta"><span class="verify verify-official">Official source &middot; checked 2026-12-14</span><span class="cost">Donated care for people who qualify</span></p>
+</article>
+<article class="card">
+  <p class="kicker">Equipment &amp; funding</p>
+  <h3><a href="undefined">AT3 Center (state assistive technology programs)</a></h3>
+  <p>Find your state's assistive technology program for device demonstrations, loans, reuse and funding help.</p>
+  <p class="card-meta"><span class="verify verify-official">Official source &middot; checked 2026-12-14</span><span class="cost">Free or low cost</span></p>
+</article>
+<article class="card">
+  <p class="kicker">Resource</p>
+  <h3><a href="undefined">Makers Making Change project library</a></h3>
+  <p>Open-source assistive technology projects with build guides, from switch-accessible toys to 3D-printed grips and mounts.</p>
+  <p class="card-meta"><span class="verify verify-directory">Official directory &middot; checked 2026-12-14</span></p>
+</article></div>
+    <p class="more"><a href="/resources/">See all 40 service listings &rarr;</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap two-col">
+    <div>
+      <h2>How to use this site</h2>
+      <ol class="steps-list">
+        <li><strong>Describe the problem</strong> in your own words, or browse a category.</li>
+        <li><strong>Check the source</strong> on each listing. We show where the information came from and when it was last checked.</li>
+        <li><strong>Call or visit the official page</strong> before traveling. Hours, waitlists and eligibility change.</li>
+        <li><strong>Tell us what is wrong</strong> if a listing is outdated. The correction form is on every listing.</li>
+      </ol>
     </div>
-    <p id="billingStatus" role="status" aria-live="polite" class="note"></p>
-    <p class="note">Payments are processed by Stripe (test-mode until launch). Cancel anytime from the billing portal — monitors pause automatically. Prices in USD; taxes may apply where required.</p>
-  </section>
-
-  <section id="checks" class="section">
-    <h2>What the scan checks</h2>
-    <div class="grid">
-      <article><h3>Structure</h3><p>Page language, title, heading order and landmarks — the outline screen readers navigate by.</p></article>
-      <article><h3>Names &amp; labels</h3><p>Alt text, link and button names, form labels, iframe titles — every control needs a name a person can perceive. New: our <a href="/guides/alt-text/">alt text guide</a> covers the most common failure in depth.</p></article>
-      <article><h3>Keyboard hazards</h3><p>Positive <code>tabindex</code> values that scramble tab order, and zoom-blocking viewport settings.</p></article>
-      <article><h3>Validity traps</h3><p>Duplicate IDs that break label/ARIA wiring, and data tables without header cells.</p></article>
+    <div class="callout">
+      <h3>What this site will not do</h3>
+      <ul>
+        <li>It will not decide whether you qualify for a program.</li>
+        <li>It will not ask for your diagnosis or medical records.</li>
+        <li>It will not sell your information or rank providers by who paid.</li>
+        <li>It will not claim a clinic is accepting patients unless that has been confirmed.</li>
+      </ul>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="limits" class="section alt">
-    <h2>Honest limits</h2>
-    <p>Automated tools catch roughly a third of WCAG issues — mostly structural ones. AccessWeave reads your page's static HTML: JavaScript-rendered content, color contrast, focus order in practice, and screen-reader announcements still need hands-on testing (keyboard-only walkthroughs, a screen reader pass, tools like WAVE or axe for rendered pages). A clean AccessWeave scan is a good start, not a compliance certificate — and anyone selling you the second as the first isn't being straight with you.</p>
-  </section>
-
-  <section id="faq" class="section">
-    <h2>Questions</h2>
-    <h3>Is AccessWeave free?</h3>
-    <p>Yes. Scans are free, instant, and need no account or sign-up.</p>
-    <h3>Does passing mean my site is WCAG compliant?</h3>
-    <p>No. Automated checks catch only part of WCAG. Contrast, keyboard navigation, and screen-reader behavior still need manual testing. AccessWeave tells you exactly what it did and did not check.</p>
-    <h3>What does the scan look at?</h3>
-    <p>The page's HTML: language declaration, title, viewport zoom settings, image alt text, heading order, link and button names, form labels, iframe titles, duplicate IDs, landmark structure, and table headers.</p>
-    <h3>Do you store the sites I scan?</h3>
-    <p>No. Pages are fetched for the scan and discarded; URLs and results are not stored.</p>
-  </section>
+<section class="section alt">
+  <div class="wrap narrow prose">
+    <h2>Need to understand something first?</h2>
+    <p>AccessWeave is for finding help. If you want to understand a condition, a piece of equipment, or how to ask for an accommodation, our sibling site <a href="https://webmendr.com/">WebMendr</a> has free, plain-language guides. It is education, not a directory; this is a directory, not medical advice.</p>
+  </div>
+</section>
 </main>
-<footer>
-  <span><strong>AccessWeave</strong> — accessibility, woven in.</span>
-  <span>Free scans · No accounts · Nothing stored · <a href="https://siteserf.com/#checker">SiteSerf website check</a></span>
-  <span><a href="/privacy.html">Privacy</a> · © <span id="year"></span> AccessWeave</span>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M3 17c4-9 7-9 11 0s7 9 11 0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="14" cy="9" r="2" fill="currentColor"/></svg><span>AccessWeave</span></a>
+      <p>Find practical assistance, services, equipment and technology. Free to browse, no account needed.</p>
+    </div>
+    <nav aria-label="Explore">
+      <h2>Explore</h2>
+      <a href="/resources/">All resources</a>
+      <a href="/finder/">Resource finder</a>
+      <a href="/diy/">DIY projects</a>
+      <a href="/technology/">Assistive technology</a>
+    </nav>
+    <nav aria-label="Trust">
+      <h2>Trust</h2>
+      <a href="/sources/">Data &amp; verification</a>
+      <a href="/about/">About this project</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="https://webmendr.com/">Learn at WebMendr</a>
+    </nav>
+  </div>
+  <div class="wrap footer-note">
+    <p>AccessWeave is not a medical provider and does not guarantee eligibility, cost or availability. Confirm details with each program before relying on them. If this is an emergency, call 911 (US) or 988 for crisis support.</p>
+  </div>
 </footer>
 <script src="/app.js" defer></script>
-<script src="/monitor.js" defer></script>
-<script src="/billing.js" defer></script>
 </body>
 </html>
