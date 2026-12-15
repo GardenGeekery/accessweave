@@ -166,6 +166,109 @@ async function handleReport(request, env) {
   return json({ ok: true }, 201);
 }
 
+const SUGGESTION_STATUSES = new Set(['open', 'reviewed', 'approved', 'rejected']);
+
+/** Validate a suggested-resource payload. Suggestions are held for review;
+ * they are never published automatically. */
+export function validateSuggestion(body) {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return { ok: false, error: 'invalid_body', message: 'Send a JSON object.' };
+  }
+  const name = String(body.name || '').trim();
+  if (name.length < 3 || name.length > 120) {
+    return { ok: false, error: 'invalid_name', message: 'Give the resource a short name (3–120 characters).' };
+  }
+  const urlRaw = String(body.url || '').trim();
+  let parsed;
+  try { parsed = new URL(urlRaw); } catch { return { ok: false, error: 'invalid_url', message: 'That website address is not valid.' }; }
+  if (parsed.protocol !== 'https:' || !parsed.hostname.includes('.') || parsed.username || parsed.password) {
+    return { ok: false, error: 'invalid_url', message: 'Please give the official https:// website address.' };
+  }
+  if (urlRaw.length > 500) return { ok: false, error: 'invalid_url', message: 'That website address is too long.' };
+  const category = String(body.category || '').trim().slice(0, 60);
+  const description = String(body.description || '').trim();
+  if (description.length < 20) {
+    return { ok: false, error: 'details_too_short', message: 'Please describe what it offers in at least a sentence or two.' };
+  }
+  if (description.length > 2000) {
+    return { ok: false, error: 'details_too_long', message: 'Please keep the description under 2,000 characters.' };
+  }
+  let contactEmail = null;
+  if (body.contactEmail != null && String(body.contactEmail).trim() !== '') {
+    contactEmail = String(body.contactEmail).trim().toLowerCase();
+    if (contactEmail.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail)) {
+      return { ok: false, error: 'invalid_email', message: 'That email address does not look valid.' };
+    }
+  }
+  return { ok: true, value: { name, url: parsed.href, category, description, contactEmail } };
+}
+
+async function handleSuggest(request, env) {
+  if (!env.DB) return fail(503, 'database_unavailable', 'Suggestions are temporarily unavailable.');
+  const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+  try {
+    const allowed = await rateLimitHit(env.DB, `suggest:${ip}`, 5, 3_600_000);
+    if (!allowed) return fail(429, 'rate_limited', 'Too many suggestions from this address. Try again later.');
+  } catch { /* limiter failure should not block a genuine suggestion */ }
+  const contentType = request.headers.get('content-type') || '';
+  if (!/^application\/json\b/i.test(contentType)) return fail(415, 'unsupported_media_type', 'Send JSON.');
+  const raw = await request.text();
+  if (raw.length > MAX_BODY_BYTES) return fail(413, 'body_too_large', 'That suggestion is too large.');
+  let body;
+  try { body = JSON.parse(raw); } catch { return fail(400, 'invalid_json', 'That suggestion was not valid JSON.'); }
+  const checked = validateSuggestion(body);
+  if (!checked.ok) return fail(400, checked.error, checked.message);
+  const { name, url, category, description, contactEmail } = checked.value;
+  const id = `sug_${crypto.randomUUID()}`;
+  try {
+    await env.DB.prepare(
+      `INSERT INTO resource_suggestions (id, name, url, category, description, contact_email, status, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, 'open', ?)`,
+    ).bind(id, name, url, category || null, description, contactEmail, new Date().toISOString()).run();
+  } catch {
+    return fail(500, 'store_failed', 'The suggestion could not be saved. Please try again.');
+  }
+  return json({ ok: true }, 201);
+}
+
+async function handleAdminSuggestions(request, env, url) {
+  const denied = requireAdmin(request, env);
+  if (denied) return denied;
+  if (!env.DB) return fail(503, 'database_unavailable', 'The suggestions database is not bound.');
+  const status = url.searchParams.get('status') || 'open';
+  if (!SUGGESTION_STATUSES.has(status)) return fail(400, 'invalid_status', 'Status must be one of: open, reviewed, approved, rejected.');
+  const limit = Math.min(200, Math.max(1, Number.parseInt(url.searchParams.get('limit') || '50', 10) || 50));
+  try {
+    const { results } = await env.DB.prepare(
+      'SELECT id, name, url, category, description, contact_email, status, created_at FROM resource_suggestions WHERE status = ? ORDER BY created_at DESC LIMIT ?',
+    ).bind(status, limit).all();
+    return json({ suggestions: results || [], status, count: (results || []).length });
+  } catch {
+    return fail(503, 'database_unavailable', 'The suggestions table is unavailable (migration 0005_resource_suggestions may not be applied).');
+  }
+}
+
+async function handleAdminSuggestionUpdate(request, env, suggestionId) {
+  const denied = requireAdmin(request, env);
+  if (denied) return denied;
+  if (!env.DB) return fail(503, 'database_unavailable', 'The suggestions database is not bound.');
+  const contentType = request.headers.get('content-type') || '';
+  if (!/^application\/json\b/i.test(contentType)) return fail(415, 'unsupported_media_type', 'Send JSON.');
+  let body;
+  try { body = JSON.parse(await request.text()); } catch { return fail(400, 'invalid_json', 'That update was not valid JSON.'); }
+  const status = String((body && body.status) || '').trim();
+  if (!SUGGESTION_STATUSES.has(status)) return fail(400, 'invalid_status', 'Status must be one of: open, reviewed, approved, rejected.');
+  try {
+    const res = await env.DB.prepare('UPDATE resource_suggestions SET status = ? WHERE id = ?').bind(status, suggestionId).run();
+    const changes = res && res.meta ? Number(res.meta.changes || 0) : 0;
+    if (!changes) return fail(404, 'not_found', 'No such suggestion.');
+    const row = await env.DB.prepare('SELECT id, name, url, category, description, contact_email, status, created_at FROM resource_suggestions WHERE id = ?').bind(suggestionId).first();
+    return json({ ok: true, suggestion: row || null });
+  } catch {
+    return fail(503, 'database_unavailable', 'The suggestions table is unavailable (migration 0005_resource_suggestions may not be applied).');
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -189,6 +292,22 @@ export default {
     if (adminReportMatch) {
       if (request.method !== 'PATCH') return fail(405, 'method_not_allowed', 'Use PATCH.');
       return handleAdminUpdate(request, env, decodeURIComponent(adminReportMatch[1]));
+    }
+
+    if (url.pathname === '/api/suggest') {
+      if (request.method !== 'POST') return fail(405, 'method_not_allowed', 'Use POST.');
+      return handleSuggest(request, env);
+    }
+
+    if (url.pathname === '/api/admin/suggestions') {
+      if (request.method !== 'GET') return fail(405, 'method_not_allowed', 'Use GET.');
+      return handleAdminSuggestions(request, env, url);
+    }
+
+    const adminSuggestionMatch = url.pathname.match(/^\/api\/admin\/suggestions\/([^/]+)$/);
+    if (adminSuggestionMatch) {
+      if (request.method !== 'PATCH') return fail(405, 'method_not_allowed', 'Use PATCH.');
+      return handleAdminSuggestionUpdate(request, env, decodeURIComponent(adminSuggestionMatch[1]));
     }
 
     if (url.pathname.startsWith('/api/')) {

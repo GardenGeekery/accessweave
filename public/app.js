@@ -29,6 +29,25 @@
     { id: 'diy', label: 'DIY & open source', triggers: ['diy', 'build', 'make', '3d print', 'printable', 'open source'], terms: ['diy', 'open source', '3d printing'] },
   ];
 
+  // Need-based pathways: after a first match, suggest the practical sequence
+  // (alternatives + the surrounding help people usually also need).
+  const PATHWAYS = [
+    { concept: 'dental', title: 'A practical path to affordable dental care', steps: [['Find sliding-scale community clinics', 'dental clinic sliding scale'], ['Ask a dental school about supervised student clinics', 'dental school clinic'], ['Check insurance or benefits help for coverage', 'dental insurance assistance'], ['Arrange transport if you need a ride', 'transportation rides medical appointments']] },
+    { concept: 'food', title: 'Food help, step by step', steps: [['Find a local food pantry or call 211', 'food pantry'], ['Check SNAP food benefits', 'SNAP food benefits'], ['Look for school or senior meal programs', 'free meals']] },
+    { concept: 'housing', title: 'Housing help, step by step', steps: [['Search housing assistance programs', 'housing assistance'], ['Check utility help so you can keep the lights on', 'utility assistance heating bill'], ['Know your tenant rights', 'tenant rights legal aid']] },
+    { concept: 'utilities', title: 'Help with utility bills', steps: [['Check LIHEAP and state energy assistance', 'LIHEAP energy assistance bill'], ['Ask your utility about payment plans and medical protections', 'utility payment plan assistance'], ['Find 211 local emergency help', '211 emergency assistance']] },
+    { concept: 'prescriptions', title: 'Lower-cost prescriptions, step by step', steps: [['Look for prescription assistance programs', 'prescription assistance medication cost'], ['Compare discount and 340B pharmacy options', 'discount pharmacy medication'], ['Check insurance or benefits help', 'insurance assistance benefits']] },
+    { concept: 'mental health', title: 'Mental health support, step by step', steps: [['For crisis support, call or text 988 (US) any time', 'mental health crisis 988'], ['Find sliding-scale counseling', 'sliding scale counseling therapy'], ['Find community health centers with behavioral health', 'community health center mental health']] },
+    { concept: 'legal rights', title: 'Legal help, step by step', steps: [['Find free legal aid in your state', 'free legal aid'], ['Check consumer protection and complaint routes', 'consumer protection help'], ['Get benefits-navigation support', 'benefits help navigator']] },
+  ];
+
+  const savedSet = () => { try { return new Set(JSON.parse(localStorage.getItem('accessweave:saved') || '[]')); } catch { return new Set(); } };
+  const saveSet = (s) => { try { localStorage.setItem('accessweave:saved', JSON.stringify([...s])); } catch {} };
+  function coverageText(entry) {
+    if (entry.states && entry.states.length) return entry.states.join(', ');
+    return entry.geography || 'Nationwide (US)';
+  }
+
   const state = { index: null, promise: null };
 
   function loadIndex() {
@@ -137,8 +156,23 @@
     const meta = el('p', { class: 'card-meta' });
     const verify = el('span', { class: `verify verify-${entry.verification}` }, entry.verification === 'official' ? 'Official source' : entry.verification === 'directory' ? 'Official directory' : entry.verification === 'experimental' ? 'Experimental project' : 'Community submission');
     meta.append(verify);
+    if (entry.checkedAt) meta.append(el('span', { class: 'cost' }, `Checked ${entry.checkedAt}`));
+    if (entry.freshness === 'stale' || entry.freshness === 'not-rechecked') {
+      meta.append(el('span', { class: 'verify verify-stale' }, entry.freshness === 'stale' ? 'Needs recheck' : 'Not rechecked'));
+    }
+    meta.append(el('span', { class: 'cost' }, coverageText(entry)));
     if (entry.cost) meta.append(el('span', { class: 'cost' }, entry.cost));
     card.append(meta);
+    const saveBtn = el('button', { class: 'button secondary save-btn', type: 'button', 'data-save': entry.id, 'aria-pressed': String(savedSet().has(entry.id)) }, savedSet().has(entry.id) ? 'Saved ✓' : 'Save');
+    saveBtn.addEventListener('click', () => {
+      const s = savedSet();
+      if (s.has(entry.id)) s.delete(entry.id); else s.add(entry.id);
+      saveSet(s);
+      const nowSaved = s.has(entry.id);
+      saveBtn.textContent = nowSaved ? 'Saved ✓' : 'Save';
+      saveBtn.setAttribute('aria-pressed', String(nowSaved));
+    });
+    card.append(saveBtn);
     return card;
   }
 
@@ -150,6 +184,9 @@
     const stateSelect = document.getElementById('state');
     const budget = document.getElementById('budget');
     const urgency = document.getElementById('urgency');
+    const savedToggle = document.getElementById('finder-saved-toggle');
+    let savedOnlyFinder = false;
+    savedToggle?.addEventListener('click', () => { savedOnlyFinder = !savedOnlyFinder; savedToggle.setAttribute('aria-pressed', String(savedOnlyFinder)); runFinder(); });
     const status = document.getElementById('finder-status');
     const results = document.getElementById('finder-results');
     const params = new URLSearchParams(location.search);
@@ -180,6 +217,7 @@
 
       const scored = index
         .filter((entry) => matchesState(entry, stateCode) && matchesBudget(entry, budgetValue))
+        .filter((entry) => !savedOnlyFinder || savedSet().has(entry.id))
         .map((entry) => ({ entry, ...scoreEntry(entry, words, concepts) }))
         .filter((m) => m.strong && m.score >= 5)
         .sort((a, b) => b.score - a.score);
@@ -206,6 +244,20 @@
       }
 
       status.textContent = `${scored.length} listing${scored.length === 1 ? '' : 's'} matched${stateCode ? ` for ${stateCode} (national programs included)` : ''}. Start with the first group, then call the program to confirm.`;
+      const pathway = PATHWAYS.find((p) => concepts.some((c) => c.label === p.concept));
+      if (pathway) {
+        const box = el('div', { class: 'pathway-box' });
+        box.append(el('h2', {}, pathway.title));
+        const ol = el('ol');
+        for (const [label, q] of pathway.steps) {
+          const li = el('li');
+          const b = el('button', { class: 'button secondary', type: 'button' }, label);
+          b.addEventListener('click', () => { need.value = q; runFinder(); });
+          li.append(b); ol.append(li);
+        }
+        box.append(ol);
+        results.append(box);
+      }
       let shown = 0;
       for (const [kind, label] of groups) {
         const items = scored.filter((m) => m.entry.kind === kind).slice(0, 8);
@@ -240,6 +292,7 @@
     const cost = document.getElementById('dir-cost');
     const status = document.getElementById('directory-status');
     const results = document.getElementById('directory-results');
+    let savedOnlyDir = false;
     const params = new URLSearchParams(location.search);
     if (params.get('q')) q.value = params.get('q');
     if (params.get('category')) category.value = params.get('category');
@@ -254,6 +307,7 @@
         .filter((entry) => !category.value || entry.category === category.value)
         .filter((entry) => matchesState(entry, stateSelect.value))
         .filter((entry) => matchesBudget(entry, cost.value))
+        .filter((entry) => !savedOnlyDir || savedSet().has(entry.id))
         .map((entry) => ({ entry, ...(words.length ? scoreEntry(entry, words, concepts) : { score: 0, reasons: [] }) }))
         .filter((m) => !words.length || (m.strong && m.score >= 5))
         .sort((a, b) => b.score - a.score || a.entry.name.localeCompare(b.entry.name));
@@ -270,6 +324,8 @@
       results.append(grid);
     }
 
+    const dirSavedToggle = document.getElementById('dir-saved-toggle');
+    dirSavedToggle?.addEventListener('click', () => { savedOnlyDir = !savedOnlyDir; dirSavedToggle.setAttribute('aria-pressed', String(savedOnlyDir)); runDirectory(); });
     directoryForm.addEventListener('submit', (event) => { event.preventDefault(); runDirectory(); });
     if (params.get('category') || params.get('q') || params.get('state') || params.get('cost')) runDirectory();
   }
@@ -312,6 +368,48 @@
         }
         status.dataset.state = 'ok';
         status.textContent = 'Thank you. The report was received and will be reviewed.';
+        form.reset();
+      } catch {
+        status.dataset.state = 'error';
+        status.textContent = 'That could not be sent. Check your connection and try again.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+
+  // ---------------------------------------------------------- suggest forms
+
+  for (const form of document.querySelectorAll('.suggest-form')) {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const status = form.querySelector('.form-status');
+      const button = form.querySelector('button[type="submit"]');
+      const f = new FormData(form);
+      status.dataset.state = '';
+      status.textContent = '';
+      button.disabled = true;
+      status.textContent = 'Sending…';
+      try {
+        const res = await fetch('/api/suggest', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', accept: 'application/json' },
+          body: JSON.stringify({
+            name: String(f.get('name') || '').trim(),
+            url: String(f.get('url') || '').trim(),
+            category: String(f.get('category') || '').trim(),
+            description: String(f.get('description') || '').trim(),
+            contactEmail: String(f.get('email') || '').trim() || undefined,
+          }),
+        });
+        const body = await res.json().catch(() => null);
+        if (!res.ok) {
+          status.dataset.state = 'error';
+          status.textContent = (body && body.error && body.error.message) || 'That could not be sent. Please try again later.';
+          return;
+        }
+        status.dataset.state = 'ok';
+        status.textContent = 'Thank you. A person will review your suggestion before anything is published.';
         form.reset();
       } catch {
         status.dataset.state = 'error';

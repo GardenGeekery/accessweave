@@ -14,7 +14,9 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'public');
 const BASE = 'https://accessweave.org';
-const TODAY = '2026-12-14';
+// Freshness is judged against the build date, so badges age honestly
+// between builds instead of claiming a fixed "checked" recency forever.
+const TODAY = new Date().toISOString().slice(0, 10);
 const BUILT = new Set();
 
 const esc = (s) => String(s ?? '')
@@ -126,10 +128,27 @@ ${body}
 </html>`;
 }
 
+/** Freshness band for a listing's verification date: current (<=180d),
+ * aging (<=365d), stale (>365d), or never rechecked. A working URL alone
+ * never makes a listing "current" — see scripts/recheck.mjs. */
+function freshnessOf(verification) {
+  const checkedAt = verification?.checkedAt || null;
+  if (!checkedAt) return 'not-rechecked';
+  const days = Math.floor((Date.parse(`${TODAY}T00:00:00Z`) - Date.parse(`${checkedAt}T00:00:00Z`)) / 864e5);
+  if (!Number.isFinite(days) || days <= 180) return 'current';
+  if (days <= 365) return 'aging';
+  return 'stale';
+}
+
 function badge(verification) {
   const level = verification?.level || 'community';
-  const checked = verification?.checkedAt ? ` &middot; checked ${esc(verification.checkedAt)}` : ' &middot; not rechecked';
-  return `<span class="verify verify-${esc(level)}">${esc(VERIFY_LABEL[level] || level)}${checked}</span>`;
+  const fresh = freshnessOf(verification);
+  let checked = verification?.checkedAt ? ` &middot; checked ${esc(verification.checkedAt)}` : ' &middot; not rechecked';
+  if (fresh === 'aging') checked += ' — recheck due soon';
+  if (fresh === 'stale') checked += ' — needs recheck';
+  const uc = verification?.urlCheck;
+  const urlNote = uc?.at ? ` &middot; website ${esc(uc.status === 'reachable' ? 'reachable' : uc.status)} (auto-check ${esc(uc.at)})` : '';
+  return `<span class="verify verify-${esc(level)}${fresh === 'stale' ? ' verify-stale' : ''}">${esc(VERIFY_LABEL[level] || level)}${checked}${urlNote}</span>`;
 }
 
 function card(entry) {
@@ -169,7 +188,7 @@ function buildHome() {
       <label for="home-need">What do you need help with?</label>
       <textarea id="home-need" name="q" rows="3" placeholder="I need dental work but I have very little money."></textarea>
       <div class="finder-row">
-        <div class="field"><label for="home-state">State (optional)</label><select id="home-state" name="state">${stateOptions()}</select></div>
+        <div class="field"><label for="home-state">Your state (optional — nationwide programs always shown)</label><select id="home-state" name="state">${stateOptions()}</select></div>
         <button class="button" type="submit">Find resources</button>
       </div>
     </form>
@@ -241,10 +260,11 @@ function buildFinder() {
       <label for="need">Describe what would help</label>
       <textarea id="need" name="q" rows="4" placeholder="I need something to help me open jars because I have trouble gripping things."></textarea>
       <div class="finder-row">
-        <div class="field"><label for="state">State (optional)</label><select id="state" name="state">${stateOptions()}</select></div>
+        <div class="field"><label for="state">Your state (optional — nationwide programs always shown)</label><select id="state" name="state">${stateOptions()}</select></div>
         <div class="field"><label for="budget">Budget</label><select id="budget" name="budget"><option value="">Any</option><option value="free">Free</option><option value="low">Low cost</option><option value="insurance">Insurance / benefits</option></select></div>
         <div class="field"><label for="urgency">Urgency</label><select id="urgency" name="urgency"><option value="">Not sure</option><option value="urgent">Urgent</option></select></div>
         <button class="button" type="submit">Find matches</button>
+        <button class="button secondary" type="button" id="finder-saved-toggle" aria-pressed="false">Saved only</button>
       </div>
       <p class="small">Runs entirely in your browser. Nothing you type is sent to a server or stored. For a crisis, call 988 (US) or 911.</p>
     </form>
@@ -269,12 +289,26 @@ function buildDirectory() {
     <form class="filter-form" id="directory-form" role="search">
       <div class="field"><label for="dir-q">Search</label><input id="dir-q" name="q" type="search" placeholder="dental, housing, wheelchair…"></div>
       <div class="field"><label for="dir-category">Need</label><select id="dir-category" name="category"><option value="">All categories</option>${categories.map((c) => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select></div>
-      <div class="field"><label for="dir-state">State</label><select id="dir-state" name="state">${stateOptions()}</select></div>
+      <div class="field"><label for="dir-state">Your state (nationwide always shown)</label><select id="dir-state" name="state">${stateOptions()}</select></div>
       <div class="field"><label for="dir-cost">Cost</label><select id="dir-cost" name="cost"><option value="">Any</option><option value="free">Free</option><option value="sliding">Sliding scale</option><option value="varies">Varies</option></select></div>
       <button class="button" type="submit">Apply filters</button>
+      <button class="button secondary" type="button" id="dir-saved-toggle" aria-pressed="false">Saved only</button>
     </form>
     <p id="directory-status" class="finder-status" role="status" aria-live="polite"></p>
     <div id="directory-results">${grid(resources)}</div>
+    <section class="detail-block" style="margin-top:32px">
+      <h2>Suggest a resource</h2>
+      <p>Know a free or low-cost program, service or tool we are missing? Suggest it below. Suggestions are reviewed by a person before anything is published &mdash; we check the source, who it helps, what it costs, and where it operates. Please do not include personal or medical details.</p>
+      <form class="suggest-form">
+        <div class="field"><label>Resource name <input name="name" required minlength="3" maxlength="120"></label></div>
+        <div class="field"><label>Official website (https://…) <input name="url" type="url" required placeholder="https://example.org/program"></label></div>
+        <div class="field"><label>Category (optional) <input name="category" maxlength="60" placeholder="e.g. dental care, food, housing"></label></div>
+        <div class="field"><label>What does it offer, who does it help, and what does it cost? <textarea name="description" rows="3" required minlength="20"></textarea></label></div>
+        <div class="field"><label>Your email (optional, only if we need to ask a question) <input name="email" type="email"></label></div>
+        <p class="form-status" role="status" aria-live="polite"></p>
+        <button class="button" type="submit">Send suggestion for review</button>
+      </form>
+    </section>
   </div></section>`;
   write('resources/index.html', layout({
     title: `All service listings (${resources.length}) — AccessWeave`,
@@ -405,6 +439,9 @@ function buildSources() {
       <li>${badge({ level: 'community', checkedAt: null })} <strong>Community submission</strong> &mdash; supplied by a visitor or community member and not independently verified. Treat as a lead, not a fact.</li>
       <li>${badge({ level: 'experimental', checkedAt: TODAY })} <strong>Experimental project</strong> &mdash; a DIY or open-source design that is not clinically validated equipment.</li>
     </ul>
+    <h2>How fresh each badge is</h2>
+    <p>Badges age honestly. A listing checked within the last 180 days shows no extra marker; after that it is labelled <strong>&ldquo;recheck due soon&rdquo;</strong> (up to a year), then <strong>&ldquo;needs recheck&rdquo;</strong>. Listings never rechecked say so. Right now ${allEntries.filter((e) => ['stale', 'not-rechecked'].includes(freshnessOf(e.verification))).length} of ${allEntries.length} listings are due for recheck &mdash; we prioritize those, plus anything visitors report as wrong.</p>
+    <p>We also run automated website checks (see <code>scripts/recheck.mjs</code> in the repository): they only tell us whether a source page still responds and where it redirects. A reachable website is <strong>not</strong> verification that services, hours, eligibility or costs are still accurate &mdash; that still needs a human checking the source. Badges distinguish the two.</p>
     <h2>What we do not claim</h2>
     <p>We do not claim that a provider is accepting patients, that funding is available, or that you will qualify for anything. Those facts change daily and can only be confirmed by the program.</p>
     <h2>Primary source domains used</h2>
@@ -509,6 +546,11 @@ function buildSearchIndex() {
     difficulty: e.difficulty || '',
     platforms: e.platforms || [],
     verification: e.verification?.level || 'community',
+    checkedAt: e.verification?.checkedAt || null,
+    freshness: freshnessOf(e.verification),
+    urlCheckAt: e.verification?.urlCheck?.at || null,
+    urlStatus: e.verification?.urlCheck?.status || null,
+    geography: e.geography || '',
     text: [e.summary, e.description, e.whoItHelps, ...(e.services || []), ...(e.tags || [])].join(' ').toLowerCase(),
   }));
   write('search-index.json', JSON.stringify(index));

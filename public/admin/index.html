@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin review — AccessWeave</title>
+<style>
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f7f5f0;color:#1c2430;margin:0;padding:32px 16px}
+  .wrap{max-width:880px;margin:0 auto}
+  .card{background:#fff;border:1px solid #ddd6c4;border-radius:12px;padding:20px;margin:16px 0}
+  input,select{padding:9px;border:1px solid #c9c2ae;border-radius:8px;font:inherit}
+  button{padding:9px 14px;border-radius:8px;border:1px solid #1c2430;background:#1c2430;color:#fff;font:inherit;cursor:pointer}
+  button.secondary{background:#fff;color:#1c2430}
+  .muted{color:#5f6a72}.small{font-size:.85rem}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin:12px 0}
+  .item{border:1px solid #e3ddcc;border-radius:10px;padding:12px;margin:10px 0;background:#fffdf7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AccessWeave — review queues</h1>
+  <p class="muted">Admin only. The token is kept in this tab's session storage and sent as a Bearer token. Reports and suggestions are never published automatically.</p>
+  <div class="card">
+    <label for="token">Admin token</label>
+    <div class="row">
+      <input id="token" type="password" autocomplete="off" style="flex:1;min-width:220px" placeholder="ADMIN_TOKEN">
+      <button id="load" type="button">Load queues</button>
+    </div>
+    <p id="msg" role="status" aria-live="polite"></p>
+  </div>
+  <h2>Correction reports</h2>
+  <div class="row">
+    <select id="report-status" aria-label="Report status filter">
+      <option value="open">Open</option><option value="reviewed">Reviewed</option>
+      <option value="resolved">Resolved</option><option value="dismissed">Dismissed</option>
+    </select>
+    <button class="secondary" id="load-reports" type="button">Load reports</button>
+  </div>
+  <div id="reports"></div>
+  <h2>Suggested resources</h2>
+  <div class="row">
+    <select id="suggest-status" aria-label="Suggestion status filter">
+      <option value="open">Open</option><option value="reviewed">Reviewed</option>
+      <option value="approved">Approved</option><option value="rejected">Rejected</option>
+    </select>
+    <button class="secondary" id="load-suggestions" type="button">Load suggestions</button>
+  </div>
+  <div id="suggestions"></div>
+</div>
+<script>
+(function () {
+  var tokenEl = document.getElementById('token');
+  var msg = document.getElementById('msg');
+  tokenEl.value = sessionStorage.getItem('aw_admin_token') || '';
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function token() { return tokenEl.value.trim(); }
+  async function api(path, opts) {
+    opts = opts || {};
+    opts.headers = Object.assign({ authorization: 'Bearer ' + token(), 'content-type': 'application/json' }, opts.headers || {});
+    var res = await fetch(path, opts);
+    var data = await res.json().catch(function () { return {}; });
+    if (!res.ok) throw new Error((data.error && data.error.message) || ('Request failed (' + res.status + ')'));
+    return data;
+  }
+  function itemHtml(kind, it, statuses) {
+    var title = kind === 'report' ? (it.resource_name || it.resource_id) : it.name;
+    var body = kind === 'report'
+      ? '<p><strong>' + esc(it.problem) + '</strong> — ' + esc(it.details) + '</p><p class="small muted">Listing: ' + esc(it.resource_id) + (it.email ? ' · Reporter: ' + esc(it.email) : '') + '</p>'
+      : '<p>' + esc(it.description) + '</p><p class="small muted"><a href="' + esc(it.url) + '" rel="noopener">' + esc(it.url) + '</a>' + (it.category ? ' · ' + esc(it.category) : '') + (it.contact_email ? ' · Contact: ' + esc(it.contact_email) : '') + '</p>';
+    var opts = statuses.map(function (s) { return '<option value="' + s + '"' + (s === it.status ? ' selected' : '') + '>' + s + '</option>'; }).join('');
+    return '<div class="item"><strong>' + esc(title) + '</strong> <span class="small muted">' + esc(it.created_at || '') + '</span>' + body +
+      '<div class="row"><select data-kind="' + kind + '" data-id="' + esc(it.id) + '" aria-label="Status">' + opts + '</select>' +
+      '<button type="button" data-save="' + kind + '" data-id="' + esc(it.id) + '">Update status</button></div></div>';
+  }
+  async function load(kind) {
+    var status = kind === 'report'
+      ? document.getElementById('report-status').value
+      : document.getElementById('suggest-status').value;
+    var path = kind === 'report' ? '/api/admin/reports?status=' + status : '/api/admin/suggestions?status=' + status;
+    var data = await api(path);
+    var items = kind === 'report' ? data.reports : data.suggestions;
+    var box = document.getElementById(kind === 'report' ? 'reports' : 'suggestions');
+    var statuses = kind === 'report' ? ['open', 'reviewed', 'resolved', 'dismissed'] : ['open', 'reviewed', 'approved', 'rejected'];
+    box.innerHTML = items && items.length ? items.map(function (it) { return itemHtml(kind, it, statuses); }).join('') : '<p class="muted">Nothing with status “' + esc(status) + '”.</p>';
+    box.querySelectorAll('[data-save]').forEach(function (b) {
+      b.addEventListener('click', async function () {
+        var sel = box.querySelector('select[data-id="' + b.dataset.id + '"]');
+        try {
+          var path2 = kind === 'report' ? '/api/admin/reports/' + encodeURIComponent(b.dataset.id) : '/api/admin/suggestions/' + encodeURIComponent(b.dataset.id);
+          await api(path2, { method: 'PATCH', body: JSON.stringify({ status: sel.value }) });
+          msg.textContent = 'Updated.';
+          load(kind);
+        } catch (e) { msg.textContent = e.message; }
+      });
+    });
+  }
+  document.getElementById('load').addEventListener('click', function () {
+    sessionStorage.setItem('aw_admin_token', token());
+    msg.textContent = '';
+    load('report').catch(function (e) { msg.textContent = e.message; });
+    load('suggest').catch(function (e) { msg.textContent = e.message; });
+  });
+  document.getElementById('load-reports').addEventListener('click', function () { load('report').catch(function (e) { msg.textContent = e.message; }); });
+  document.getElementById('load-suggestions').addEventListener('click', function () { load('suggest').catch(function (e) { msg.textContent = e.message; }); });
+})();
+</script>
+</body>
+</html>
