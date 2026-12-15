@@ -5,7 +5,12 @@
     "category": "healthcare",
     "summary": "Find federally funded community health centers that offer primary care on a sliding fee scale, including to people without insurance.",
     "description": "Health Resources and Services Administration (HRSA) health centers provide primary medical, dental, mental health and preventive care in thousands of communities. Fees are based on income, and health centers are required to serve people regardless of ability to pay. Use the official finder with a ZIP code to see nearby centers.",
-    "services": ["Primary care", "Preventive care", "Dental and mental health at many sites", "Sliding-fee billing"],
+    "services": [
+      "Primary care",
+      "Preventive care",
+      "Dental and mental health at many sites",
+      "Sliding-fee billing"
+    ],
     "whoItHelps": "People who are uninsured, underinsured, or have limited income and need a regular medical or dental home.",
     "cost": "Sliding fee scale based on income",
     "costLevel": "sliding",
@@ -13,10 +18,32 @@
     "geography": "United States",
     "states": [],
     "access": "Search by ZIP code at findahealthcenter.hrsa.gov, then call the center to confirm services and hours.",
-    "contact": { "url": "https://findahealthcenter.hrsa.gov/" },
-    "source": { "name": "HRSA", "url": "https://findahealthcenter.hrsa.gov/" },
-    "verification": { "level": "official", "checkedAt": "2026-12-14", "note": "Official federal finder; services and hours vary by center." },
-    "tags": ["medical", "dental", "clinic", "sliding scale", "uninsured", "low cost", "primary care"]
+    "contact": {
+      "url": "https://findahealthcenter.hrsa.gov/"
+    },
+    "source": {
+      "name": "HRSA",
+      "url": "https://findahealthcenter.hrsa.gov/"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": "2026-12-14",
+      "note": "Official federal finder; services and hours vary by center.",
+      "urlCheck": {
+        "at": "2026-12-15",
+        "status": "reachable",
+        "finalUrl": "https://findahealthcenter.hrsa.gov/"
+      }
+    },
+    "tags": [
+      "medical",
+      "dental",
+      "clinic",
+      "sliding scale",
+      "uninsured",
+      "low cost",
+      "primary care"
+    ]
   },
   {
     "id": "211",
@@ -24,7 +51,12 @@
     "category": "healthcare",
     "summary": "A free phone and web referral service for local help with health care, food, housing, utilities and crises.",
     "description": "211 is the national number for community information and referral. Local specialists connect callers to services such as clinics, food pantries, rent assistance, utility help and crisis counseling. The website lets you search by ZIP code and topic. Availability varies by area.",
-    "services": ["Local referrals", "Crisis information", "Food, housing and utility help", "Health and dental resources"],
+    "services": [
+      "Local referrals",
+      "Crisis information",
+      "Food, housing and utility help",
+      "Health and dental resources"
+    ],
     "whoItHelps": "Anyone who needs to find local services but does not know which agency to call.",
     "cost": "Free",
     "costLevel": "free",
@@ -32,10 +64,34 @@
     "geography": "United States (coverage varies by community)",
     "states": [],
     "access": "Dial 211 or search 211.org by ZIP code.",
-    "contact": { "url": "https://www.211.org/", "phone": "211" },
-    "source": { "name": "United Way / 211", "url": "https://www.211.org/" },
-    "verification": { "level": "official", "checkedAt": "2026-12-14", "note": "Official network site; local inventory is maintained by each 211 agency." },
-    "tags": ["referral", "local", "food", "housing", "utilities", "dental", "medical", "crisis"]
+    "contact": {
+      "url": "https://www.211.org/",
+      "phone": "211"
+    },
+    "source": {
+      "name": "United Way / 211",
+      "url": "https://www.211.org/"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": "2026-12-14",
+      "note": "Official network site; local inventory is maintained by each 211 agency.",
+      "urlCheck": {
+        "at": "2026-12-15",
+        "status": "reachable",
+        "finalUrl": "https://211.org/"
+      }
+    },
+    "tags": [
+      "referral",
+      "local",
+      "food",
+      "housing",
+      "utilities",
+      "dental",
+      "medical",
+      "crisis"
+    ]
   },
   {
     "id": "medicare",
@@ -43,7 +99,12 @@
     "category": "benefits",
     "summary": "Federal health insurance for people 65 and older and some younger people with disabilities, plus help with premiums and prescriptions.",
     "description": "Medicare has parts covering hospital care, outpatient care, and prescription drugs, with options for private plans. People eligible because of a disability may qualify much earlier than 65. The site explains eligibility, enrollment periods, costs and what is covered, and links to the Medicare Savings Programs and Extra Help for prescription costs.",
-    "services": ["Hospital insurance", "Medical insurance", "Prescription drug coverage options", "Extra Help and savings programs information"],
+    "services": [
+      "Hospital insurance",
+      "Medical insurance",
+      "Prescription drug coverage options",
+      "Extra Help and savings programs information"
+    ],
     "whoItHelps": "Older adults and people with long-term disabilities who qualify for Medicare.",
     "cost": "Premiums, deductibles and copays vary; Savings Programs may help",
     "costLevel": "insurance",
@@ -51,10 +112,31 @@
     "geography": "United States",
     "states": [],
     "access": "Check ssa.gov first for eligibility, then medicare.gov for plan comparisons during open enrollment.",
-    "contact": { "url": "https://www.medicare.gov/" },
-    "source": { "name": "Centers for Medicare & Medicaid Services", "url": "https://www.medicare.gov/" },
-    "verification": { "level": "official", "checkedAt": "2026-12-14", "note": "Official federal program site." },
-    "tags": ["insurance", "healthcare", "prescription", "disability", "older adults", "benefits"]
+    "contact": {
+      "url": "https://www.medicare.gov/"
+    },
+    "source": {
+      "name": "Centers for Medicare & Medicaid Services",
+      "url": "https://www.medicare.gov/"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": "2026-12-14",
+      "note": "Official federal program site.",
+      "urlCheck": {
+        "at": "2026-12-15",
+        "status": "reachable",
+        "finalUrl": "https://www.medicare.gov/"
+      }
+    },
+    "tags": [
+      "insurance",
+      "healthcare",
+      "prescription",
+      "disability",
+      "older adults",
+      "benefits"
+    ]
   },
   {
     "id": "medicaid",
@@ -62,7 +144,12 @@
     "category": "benefits",
     "summary": "State-run health coverage for low-income people, including long-term care and home- and community-based services in many states.",
     "description": "Medicaid covers medical care, prescriptions, and in many states long-term services and supports for people with disabilities. Eligibility, benefits and waiver waiting lists differ by state. Apply through your state Medicaid agency or the federal marketplace. Keep copies of every application and document.",
-    "services": ["Health coverage", "Prescription coverage", "Long-term care", "Home- and community-based services (varies by state)"],
+    "services": [
+      "Health coverage",
+      "Prescription coverage",
+      "Long-term care",
+      "Home- and community-based services (varies by state)"
+    ],
     "whoItHelps": "Low-income adults, children, pregnant people, older adults and people with disabilities who meet state rules.",
     "cost": "Free or very low cost; some copays may apply",
     "costLevel": "insurance",
@@ -70,10 +157,26 @@
     "geography": "United States",
     "states": [],
     "access": "Apply at your state Medicaid office or through HealthCare.gov. Ask about home- and community-based waiver waiting lists.",
-    "contact": { "url": "https://www.medicaid.gov/" },
-    "source": { "name": "Centers for Medicare & Medicaid Services", "url": "https://www.medicaid.gov/" },
-    "verification": { "level": "official", "checkedAt": null, "note": "Official federal site; automated check was blocked. State rules are the authority." },
-    "tags": ["insurance", "healthcare", "low income", "disability", "home care", "benefits"]
+    "contact": {
+      "url": "https://www.medicaid.gov/"
+    },
+    "source": {
+      "name": "Centers for Medicare & Medicaid Services",
+      "url": "https://www.medicaid.gov/"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": "2026-12-15",
+      "note": "Official CMS site reviewed 2026-12-15 (identity, state-run structure, HCBS/LTSS scope confirmed). State rules remain the authority, as this listing states."
+    },
+    "tags": [
+      "insurance",
+      "healthcare",
+      "low income",
+      "disability",
+      "home care",
+      "benefits"
+    ]
   },
   {
     "id": "samhsa-helpline",
@@ -81,7 +184,12 @@
     "category": "mental-health",
     "summary": "Free, confidential 24/7 treatment referral and information for mental health and substance use.",
     "description": "The Substance Abuse and Mental Health Services Administration runs a national helpline that provides referrals to local treatment facilities, support groups and community organizations. It is for people facing mental health or substance use conditions and for family members. The website also has a treatment locator.",
-    "services": ["24/7 helpline", "Treatment referrals", "Family support information", "Mental health and substance use resources"],
+    "services": [
+      "24/7 helpline",
+      "Treatment referrals",
+      "Family support information",
+      "Mental health and substance use resources"
+    ],
     "whoItHelps": "Anyone in the US seeking mental health or substance use treatment or information for themselves or someone else.",
     "cost": "Free",
     "costLevel": "free",
@@ -89,10 +197,26 @@
     "geography": "United States",
     "states": [],
     "access": "Call 1-800-662-4357 (English and Spanish) or use the online treatment locator.",
-    "contact": { "url": "https://www.samhsa.gov/find-help/helplines/national-helpline", "phone": "1-800-662-4357" },
-    "source": { "name": "SAMHSA", "url": "https://www.samhsa.gov/find-help/helplines/national-helpline" },
-    "verification": { "level": "official", "checkedAt": null, "note": "Official federal helpline; automated check was blocked. The number is widely published." },
-    "tags": ["mental health", "substance use", "helpline", "counseling", "crisis"]
+    "contact": {
+      "url": "https://www.samhsa.gov/find-help/helplines/national-helpline",
+      "phone": "1-800-662-4357"
+    },
+    "source": {
+      "name": "SAMHSA",
+      "url": "https://www.samhsa.gov/find-help/helplines/national-helpline"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": "2026-12-15",
+      "note": "Official SAMHSA page reviewed 2026-12-15: free, confidential 24/7 referral service, 1-800-662-4357 in English and Spanish — matches this listing. (Automated checker gets 403; human review confirmed.)"
+    },
+    "tags": [
+      "mental health",
+      "substance use",
+      "helpline",
+      "counseling",
+      "crisis"
+    ]
   },
   {
     "id": "988-lifeline",
@@ -100,7 +224,11 @@
     "category": "mental-health",
     "summary": "Call or text 988 for free, confidential crisis support in the US, 24 hours a day.",
     "description": "The 988 Lifeline connects people in emotional distress or suicidal crisis with trained crisis counselors by phone, text or chat. It also serves people worried about a loved one. In a life-threatening emergency, call 911.",
-    "services": ["24/7 crisis counseling", "Call, text and chat", "Support for people worried about someone else"],
+    "services": [
+      "24/7 crisis counseling",
+      "Call, text and chat",
+      "Support for people worried about someone else"
+    ],
     "whoItHelps": "Anyone in the US experiencing a mental health or suicidal crisis, and their families.",
     "cost": "Free",
     "costLevel": "free",
@@ -108,10 +236,31 @@
     "geography": "United States",
     "states": [],
     "access": "Call or text 988, or chat at 988lifeline.org. For immediate danger, call 911.",
-    "contact": { "url": "https://988lifeline.org/", "phone": "988" },
-    "source": { "name": "988 Suicide & Crisis Lifeline", "url": "https://988lifeline.org/" },
-    "verification": { "level": "official", "checkedAt": "2026-12-14", "note": "Official crisis service." },
-    "tags": ["crisis", "mental health", "suicide", "helpline", "24/7"]
+    "contact": {
+      "url": "https://988lifeline.org/",
+      "phone": "988"
+    },
+    "source": {
+      "name": "988 Suicide & Crisis Lifeline",
+      "url": "https://988lifeline.org/"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": "2026-12-14",
+      "note": "Official crisis service.",
+      "urlCheck": {
+        "at": "2026-12-15",
+        "status": "reachable",
+        "finalUrl": "https://988lifeline.org/"
+      }
+    },
+    "tags": [
+      "crisis",
+      "mental health",
+      "suicide",
+      "helpline",
+      "24/7"
+    ]
   },
   {
     "id": "needymeds",
@@ -119,7 +268,12 @@
     "category": "prescriptions",
     "summary": "A free database of patient assistance programs, copay cards, free clinics and drug discount information.",
     "description": "NeedyMeds catalogs manufacturer assistance programs, disease-specific funds, free and low-cost clinics, and medication discount cards. Search by medication or diagnosis, then read the program's own rules. Most assistance requires an application, income documentation and a prescriber's signature.",
-    "services": ["Patient assistance program database", "Copay assistance listings", "Free clinic directory", "Drug discount information"],
+    "services": [
+      "Patient assistance program database",
+      "Copay assistance listings",
+      "Free clinic directory",
+      "Drug discount information"
+    ],
     "whoItHelps": "People who cannot afford a prescribed medicine or need help navigating assistance programs.",
     "cost": "Free to search; program assistance varies",
     "costLevel": "free",
@@ -127,10 +281,30 @@
     "geography": "United States",
     "states": [],
     "access": "Search by medicine or condition at needymeds.org, then apply directly to the program.",
-    "contact": { "url": "https://www.needymeds.org/" },
-    "source": { "name": "NeedyMeds", "url": "https://www.needymeds.org/" },
-    "verification": { "level": "official", "checkedAt": "2026-12-14", "note": "Established nonprofit database; individual programs change frequently." },
-    "tags": ["prescription", "medication", "copay", "financial help", "pharmacy"]
+    "contact": {
+      "url": "https://www.needymeds.org/"
+    },
+    "source": {
+      "name": "NeedyMeds",
+      "url": "https://www.needymeds.org/"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": "2026-12-14",
+      "note": "Established nonprofit database; individual programs change frequently.",
+      "urlCheck": {
+        "at": "2026-12-15",
+        "status": "reachable",
+        "finalUrl": "https://www.needymeds.org/"
+      }
+    },
+    "tags": [
+      "prescription",
+      "medication",
+      "copay",
+      "financial help",
+      "pharmacy"
+    ]
   },
   {
     "id": "patient-advocate-foundation",
@@ -138,7 +312,12 @@
     "category": "benefits",
     "summary": "Free case management and some financial aid for people with chronic illness dealing with insurance, employment or medical debt.",
     "description": "PAF provides case managers who help with insurance denials and appeals, job-related issues, Social Security disability applications, and financial problems caused by illness. It also offers disease-specific copay assistance programs. Services and eligibility vary by program.",
-    "services": ["Case management", "Insurance and appeals help", "Disability and employment navigation", "Copay assistance programs"],
+    "services": [
+      "Case management",
+      "Insurance and appeals help",
+      "Disability and employment navigation",
+      "Copay assistance programs"
+    ],
     "whoItHelps": "People with chronic, life-threatening or debilitating conditions who are stuck in an insurance, employment or debt problem.",
     "cost": "Case management is free; financial assistance depends on the program",
     "costLevel": "varies",
@@ -146,10 +325,31 @@
     "geography": "United States",
     "states": [],
     "access": "Open the official site and choose the program that matches your problem; applications are online or by phone.",
-    "contact": { "url": "https://www.patientadvocate.org/" },
-    "source": { "name": "Patient Advocate Foundation", "url": "https://www.patientadvocate.org/" },
-    "verification": { "level": "official", "checkedAt": null, "note": "Official nonprofit site; automated check was blocked." },
-    "tags": ["insurance", "appeal", "medical debt", "disability", "copay", "case management"]
+    "contact": {
+      "url": "https://www.patientadvocate.org/"
+    },
+    "source": {
+      "name": "Patient Advocate Foundation",
+      "url": "https://www.patientadvocate.org/"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": null,
+      "note": "Official nonprofit site; automated check was blocked.",
+      "urlCheck": {
+        "at": "2026-12-15",
+        "status": "error",
+        "finalUrl": "https://www.patientadvocate.org/"
+      }
+    },
+    "tags": [
+      "insurance",
+      "appeal",
+      "medical debt",
+      "disability",
+      "copay",
+      "case management"
+    ]
   },
   {
     "id": "rxassist",
@@ -157,7 +357,11 @@
     "category": "prescriptions",
     "summary": "A patient assistance program database plus tools for applying to manufacturer and foundation programs.",
     "description": "RxAssist lists pharmaceutical manufacturer assistance programs and organized resources by medication and company. It is aimed at people without prescription coverage or with high copays. Applications generally require income information and a prescriber.",
-    "services": ["Manufacturer assistance database", "Application guidance", "Medication cost resources"],
+    "services": [
+      "Manufacturer assistance database",
+      "Application guidance",
+      "Medication cost resources"
+    ],
     "whoItHelps": "Uninsured or underinsured people who need help paying for prescriptions.",
     "cost": "Free to use",
     "costLevel": "free",
@@ -165,10 +369,29 @@
     "geography": "United States",
     "states": [],
     "access": "Search by medication at rxassist.org.",
-    "contact": { "url": "https://www.rxassist.org/" },
-    "source": { "name": "RxAssist", "url": "https://www.rxassist.org/" },
-    "verification": { "level": "official", "checkedAt": "2026-12-14", "note": "Official program database." },
-    "tags": ["prescription", "medication", "patient assistance", "uninsured"]
+    "contact": {
+      "url": "https://www.rxassist.org/"
+    },
+    "source": {
+      "name": "RxAssist",
+      "url": "https://www.rxassist.org/"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": "2026-12-14",
+      "note": "Official program database.",
+      "urlCheck": {
+        "at": "2026-12-15",
+        "status": "reachable",
+        "finalUrl": "https://www.rxassist.org/"
+      }
+    },
+    "tags": [
+      "prescription",
+      "medication",
+      "patient assistance",
+      "uninsured"
+    ]
   },
   {
     "id": "assistance-fund",
@@ -176,7 +399,10 @@
     "category": "prescriptions",
     "summary": "Copay and financial assistance for people with specific serious or chronic diseases, when the relevant fund is open.",
     "description": "The Assistance Fund is a nonprofit that provides copay relief for expensive treatments in specific disease areas. Funds open and close based on donations, so availability changes. Check the current disease list and apply if the fund is open. You do not pay to apply.",
-    "services": ["Copay assistance", "Health insurance premium help in some programs"],
+    "services": [
+      "Copay assistance",
+      "Health insurance premium help in some programs"
+    ],
     "whoItHelps": "People with a qualifying diagnosis and insurance who cannot afford their share of treatment costs.",
     "cost": "Free to apply; assistance amount varies",
     "costLevel": "varies",
@@ -184,10 +410,25 @@
     "geography": "United States",
     "states": [],
     "access": "Check the open disease funds on the official site and apply online.",
-    "contact": { "url": "https://tafcares.org/" },
-    "source": { "name": "The Assistance Fund", "url": "https://tafcares.org/" },
-    "verification": { "level": "official", "checkedAt": null, "note": "Official nonprofit site; automated check was blocked. Fund availability changes." },
-    "tags": ["copay", "prescription", "insurance", "financial aid", "chronic illness"]
+    "contact": {
+      "url": "https://tafcares.org/"
+    },
+    "source": {
+      "name": "The Assistance Fund",
+      "url": "https://tafcares.org/"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": "2026-12-15",
+      "note": "Official site reviewed 2026-12-15: independent 501(c)(3) copay/coinsurance/deductible assistance by disease fund, funds open/close — matches this listing. (Automated checker gets 403; human review confirmed.)"
+    },
+    "tags": [
+      "copay",
+      "prescription",
+      "insurance",
+      "financial aid",
+      "chronic illness"
+    ]
   },
   {
     "id": "healthwell-foundation",
@@ -195,7 +436,11 @@
     "category": "prescriptions",
     "summary": "Copay, premium and travel assistance for people with certain chronic or life-threatening conditions.",
     "description": "HealthWell provides grants in specific disease areas when funds are available. It may help with insurance copays, premiums, and some treatment-related travel. Eligibility is based on diagnosis, insurance, income and the fund being open.",
-    "services": ["Copay assistance", "Premium assistance", "Some travel assistance"],
+    "services": [
+      "Copay assistance",
+      "Premium assistance",
+      "Some travel assistance"
+    ],
     "whoItHelps": "Underinsured people with qualifying diagnoses and high treatment costs.",
     "cost": "Free to apply",
     "costLevel": "varies",
@@ -203,10 +448,25 @@
     "geography": "United States",
     "states": [],
     "access": "Check disease fund status and apply at the official site.",
-    "contact": { "url": "https://www.healthwellfoundation.org/" },
-    "source": { "name": "HealthWell Foundation", "url": "https://www.healthwellfoundation.org/" },
-    "verification": { "level": "official", "checkedAt": "2026-12-14", "note": "Official nonprofit site; fund availability changes." },
-    "tags": ["copay", "premium", "prescription", "chronic illness", "financial aid"]
+    "contact": {
+      "url": "https://www.healthwellfoundation.org/"
+    },
+    "source": {
+      "name": "HealthWell Foundation",
+      "url": "https://www.healthwellfoundation.org/"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": "2026-12-14",
+      "note": "Official nonprofit site; fund availability changes."
+    },
+    "tags": [
+      "copay",
+      "premium",
+      "prescription",
+      "chronic illness",
+      "financial aid"
+    ]
   },
   {
     "id": "pan-foundation",
@@ -214,7 +474,11 @@
     "category": "prescriptions",
     "summary": "Financial assistance for copays, premiums and some travel for people with specific serious diagnoses.",
     "description": "PAN Foundation opens assistance funds by disease area. When a fund is open, eligible people can get help with out-of-pocket treatment costs. Applications require diagnosis and income information. Funds close when donations run out.",
-    "services": ["Copay assistance", "Premium assistance", "Transportation assistance in some funds"],
+    "services": [
+      "Copay assistance",
+      "Premium assistance",
+      "Transportation assistance in some funds"
+    ],
     "whoItHelps": "People with serious or chronic conditions who cannot afford their share of care.",
     "cost": "Free to apply",
     "costLevel": "varies",
@@ -222,10 +486,30 @@
     "geography": "United States",
     "states": [],
     "access": "Check open funds and apply on the official site.",
-    "contact": { "url": "https://www.panfoundation.org/" },
-    "source": { "name": "PAN Foundation", "url": "https://www.panfoundation.org/" },
-    "verification": { "level": "official", "checkedAt": null, "note": "Official nonprofit site; automated check was blocked. Fund availability changes." },
-    "tags": ["copay", "premium", "prescription", "financial aid", "chronic illness"]
+    "contact": {
+      "url": "https://www.panfoundation.org/"
+    },
+    "source": {
+      "name": "PAN Foundation",
+      "url": "https://www.panfoundation.org/"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": null,
+      "note": "Official nonprofit site; automated check was blocked. Fund availability changes.",
+      "urlCheck": {
+        "at": "2026-12-15",
+        "status": "error",
+        "finalUrl": "https://www.panfoundation.org/"
+      }
+    },
+    "tags": [
+      "copay",
+      "premium",
+      "prescription",
+      "financial aid",
+      "chronic illness"
+    ]
   },
   {
     "id": "dental-lifeline",
@@ -233,7 +517,11 @@
     "category": "dental",
     "summary": "Donated dental care through volunteer dentists for older adults, people with disabilities and people who are medically fragile and cannot afford care.",
     "description": "Dental Lifeline runs the Donated Dental Services program, connecting eligible people with volunteer dentists and labs for comprehensive treatment. It targets people who cannot afford care and cannot get it through insurance or other programs. Availability depends on local volunteers and often has a waiting list.",
-    "services": ["Donated dental treatment", "Oral surgery and dentures at some sites", "Care for medically fragile people"],
+    "services": [
+      "Donated dental treatment",
+      "Oral surgery and dentures at some sites",
+      "Care for medically fragile people"
+    ],
     "whoItHelps": "Older adults, people with disabilities, and medically fragile people who cannot afford dental care.",
     "cost": "Donated care for people who qualify",
     "costLevel": "free",
@@ -241,10 +529,26 @@
     "geography": "United States (participating states)",
     "states": [],
     "access": "Use the official site to check your state and apply. Expect a wait.",
-    "contact": { "url": "https://dentallifeline.org/" },
-    "source": { "name": "Dental Lifeline Network", "url": "https://dentallifeline.org/" },
-    "verification": { "level": "official", "checkedAt": "2026-12-14", "note": "Official nonprofit site; local availability varies." },
-    "tags": ["dental", "dentist", "free", "disability", "older adults", "dentures"]
+    "contact": {
+      "url": "https://dentallifeline.org/"
+    },
+    "source": {
+      "name": "Dental Lifeline Network",
+      "url": "https://dentallifeline.org/"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": "2026-12-14",
+      "note": "Official nonprofit site; local availability varies."
+    },
+    "tags": [
+      "dental",
+      "dentist",
+      "free",
+      "disability",
+      "older adults",
+      "dentures"
+    ]
   },
   {
     "id": "nafc-clinics",
@@ -252,7 +556,11 @@
     "category": "healthcare",
     "summary": "A directory of free and charitable clinics that provide medical, dental and other care to uninsured and underinsured people.",
     "description": "The NAFC represents hundreds of free and charitable clinics across the US. Its site can help you find a local clinic, though each clinic sets its own services, hours and eligibility. Many provide primary care, dental care, prescriptions and specialty referrals.",
-    "services": ["Clinic directory", "Primary care", "Dental and other services at many clinics"],
+    "services": [
+      "Clinic directory",
+      "Primary care",
+      "Dental and other services at many clinics"
+    ],
     "whoItHelps": "Uninsured and underinsured people who need care but cannot afford it.",
     "cost": "Usually free; some clinics ask a small donation",
     "costLevel": "free",
@@ -260,10 +568,31 @@
     "geography": "United States",
     "states": [],
     "access": "Search the clinic directory, then call the clinic directly to confirm hours and services.",
-    "contact": { "url": "https://nafcclinics.org/" },
-    "source": { "name": "NAFC", "url": "https://nafcclinics.org/" },
-    "verification": { "level": "directory", "checkedAt": null, "note": "Official association directory; automated check was blocked. Individual clinics are independent." },
-    "tags": ["clinic", "free", "medical", "dental", "uninsured", "low income"]
+    "contact": {
+      "url": "https://nafcclinics.org/"
+    },
+    "source": {
+      "name": "NAFC",
+      "url": "https://nafcclinics.org/"
+    },
+    "verification": {
+      "level": "directory",
+      "checkedAt": null,
+      "note": "Official association directory; automated check was blocked. Individual clinics are independent.",
+      "urlCheck": {
+        "at": "2026-12-15",
+        "status": "error",
+        "finalUrl": "https://nafcclinics.org/"
+      }
+    },
+    "tags": [
+      "clinic",
+      "free",
+      "medical",
+      "dental",
+      "uninsured",
+      "low income"
+    ]
   },
   {
     "id": "adea-dental-schools",
@@ -271,7 +600,10 @@
     "category": "dental",
     "summary": "Find dental schools, many of which run student clinics with reduced-cost cleanings, fillings and more complex care.",
     "description": "The American Dental Education Association lists dental schools and programs. Dental school clinics vary: some offer preventive care cheaply, others handle complex work under supervision. They are usually slower than private practice, with multiple visits and screening requirements.",
-    "services": ["Dental school directory", "Reduced-cost student clinics at many schools"],
+    "services": [
+      "Dental school directory",
+      "Reduced-cost student clinics at many schools"
+    ],
     "whoItHelps": "People who can wait longer for treatment in exchange for lower cost.",
     "cost": "Reduced cost; varies by school and procedure",
     "costLevel": "sliding",
@@ -279,10 +611,25 @@
     "geography": "United States",
     "states": [],
     "access": "Find a school near you, then call its clinic and ask about screening, fees and wait time.",
-    "contact": { "url": "https://www.adea.org/" },
-    "source": { "name": "American Dental Education Association", "url": "https://www.adea.org/" },
-    "verification": { "level": "directory", "checkedAt": "2026-12-14", "note": "Official association site; clinic details are handled by each school." },
-    "tags": ["dental", "dental school", "low cost", "cleaning", "fillings"]
+    "contact": {
+      "url": "https://www.adea.org/"
+    },
+    "source": {
+      "name": "American Dental Education Association",
+      "url": "https://www.adea.org/"
+    },
+    "verification": {
+      "level": "directory",
+      "checkedAt": "2026-12-14",
+      "note": "Official association site; clinic details are handled by each school."
+    },
+    "tags": [
+      "dental",
+      "dental school",
+      "low cost",
+      "cleaning",
+      "fillings"
+    ]
   },
   {
     "id": "eyecare-america",
@@ -290,7 +637,10 @@
     "category": "vision-hearing",
     "summary": "Free medical eye exams for eligible people, provided by volunteer ophthalmologists.",
     "description": "EyeCare America, run by the American Academy of Ophthalmology, matches eligible adults with volunteer ophthalmologists for eye exams. Eligibility depends on age, insurance status and how long it has been since your last exam. Availability depends on local volunteers.",
-    "services": ["Medical eye exam", "Follow-up care with a volunteer eye doctor for a period in some cases"],
+    "services": [
+      "Medical eye exam",
+      "Follow-up care with a volunteer eye doctor for a period in some cases"
+    ],
     "whoItHelps": "Adults, especially older adults, who have not had an eye exam and lack insurance or access.",
     "cost": "Free exam for eligible people",
     "costLevel": "free",
@@ -298,10 +648,25 @@
     "geography": "United States",
     "states": [],
     "access": "Use the eligibility tool on the official site and request a match.",
-    "contact": { "url": "https://www.aao.org/eyecare-america" },
-    "source": { "name": "American Academy of Ophthalmology", "url": "https://www.aao.org/eyecare-america" },
-    "verification": { "level": "official", "checkedAt": "2026-12-14", "note": "Official program page; volunteer availability varies." },
-    "tags": ["vision", "eye exam", "free", "glaucoma", "older adults"]
+    "contact": {
+      "url": "https://www.aao.org/eyecare-america"
+    },
+    "source": {
+      "name": "American Academy of Ophthalmology",
+      "url": "https://www.aao.org/eyecare-america"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": "2026-12-14",
+      "note": "Official program page; volunteer availability varies."
+    },
+    "tags": [
+      "vision",
+      "eye exam",
+      "free",
+      "glaucoma",
+      "older adults"
+    ]
   },
   {
     "id": "hearing-loss-association",
@@ -309,7 +674,11 @@
     "category": "vision-hearing",
     "summary": "Information, local support groups and advocacy for people with hearing loss; not a hearing-aid funding program.",
     "description": "HLAA provides practical information about hearing aids, assistive listening, captions and communication strategies, along with chapters and online groups. It advocates for hearing access in public spaces. For financial assistance with devices, ask about local chapters or see our other hearing listings.",
-    "services": ["Education and guides", "Support groups and chapters", "Advocacy"],
+    "services": [
+      "Education and guides",
+      "Support groups and chapters",
+      "Advocacy"
+    ],
     "whoItHelps": "People who are hard of hearing or Deaf, and their families.",
     "cost": "Free information; membership optional",
     "costLevel": "free",
@@ -317,10 +686,26 @@
     "geography": "United States",
     "states": [],
     "access": "Browse resources or find a local chapter on the official site.",
-    "contact": { "url": "https://www.hearingloss.org/" },
-    "source": { "name": "Hearing Loss Association of America", "url": "https://www.hearingloss.org/" },
-    "verification": { "level": "official", "checkedAt": "2026-12-14", "note": "Official nonprofit site." },
-    "tags": ["hearing", "deaf", "hard of hearing", "support group", "captions", "advocacy"]
+    "contact": {
+      "url": "https://www.hearingloss.org/"
+    },
+    "source": {
+      "name": "Hearing Loss Association of America",
+      "url": "https://www.hearingloss.org/"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": "2026-12-14",
+      "note": "Official nonprofit site."
+    },
+    "tags": [
+      "hearing",
+      "deaf",
+      "hard of hearing",
+      "support group",
+      "captions",
+      "advocacy"
+    ]
   },
   {
     "id": "starkey-hearing-foundation",
@@ -328,7 +713,10 @@
     "category": "vision-hearing",
     "summary": "Hearing aid assistance and hearing health programs for people in need, with eligibility rules and limited capacity.",
     "description": "Starkey Hearing Foundation runs hearing aid donation and support programs in the US and internationally. Programs open and close, and many require an application through a partner clinic. Check the current options before assuming you are eligible. A hearing test from an audiologist is usually needed.",
-    "services": ["Hearing aid assistance programs", "Hearing health education"],
+    "services": [
+      "Hearing aid assistance programs",
+      "Hearing health education"
+    ],
     "whoItHelps": "People with hearing loss and limited financial resources.",
     "cost": "Low or no cost if eligible",
     "costLevel": "varies",
@@ -336,10 +724,25 @@
     "geography": "United States and international",
     "states": [],
     "access": "Read the current programs page and follow its application steps.",
-    "contact": { "url": "https://www.starkeyhearingfoundation.org/" },
-    "source": { "name": "Starkey Hearing Foundation", "url": "https://www.starkeyhearingfoundation.org/" },
-    "verification": { "level": "official", "checkedAt": "2026-12-14", "note": "Official foundation site; program availability changes." },
-    "tags": ["hearing", "hearing aid", "financial help", "children", "low income"]
+    "contact": {
+      "url": "https://www.starkeyhearingfoundation.org/"
+    },
+    "source": {
+      "name": "Starkey Hearing Foundation",
+      "url": "https://www.starkeyhearingfoundation.org/"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": "2026-12-14",
+      "note": "Official foundation site; program availability changes."
+    },
+    "tags": [
+      "hearing",
+      "hearing aid",
+      "financial help",
+      "children",
+      "low income"
+    ]
   },
   {
     "id": "miracle-ear-foundation",
@@ -347,7 +750,11 @@
     "category": "vision-hearing",
     "summary": "Hearing aid assistance for people with demonstrated financial need, including children and veterans in some programs.",
     "description": "The Miracle-Ear Foundation provides hearing aids and related care to people who cannot afford them, through its own clinics and partners. Applications require income information and a hearing evaluation. Programs and wait times vary.",
-    "services": ["Hearing aids", "Hearing evaluations", "Follow-up care"],
+    "services": [
+      "Hearing aids",
+      "Hearing evaluations",
+      "Follow-up care"
+    ],
     "whoItHelps": "People with hearing loss who cannot afford hearing aids.",
     "cost": "Free or reduced if accepted",
     "costLevel": "varies",
@@ -355,10 +762,25 @@
     "geography": "United States",
     "states": [],
     "access": "Check the foundation's apply page and call a local Miracle-Ear location.",
-    "contact": { "url": "https://www.miracleearfoundation.org/" },
-    "source": { "name": "Miracle-Ear Foundation", "url": "https://www.miracleearfoundation.org/" },
-    "verification": { "level": "official", "checkedAt": "2026-12-14", "note": "Official foundation site; capacity varies." },
-    "tags": ["hearing", "hearing aid", "financial help", "children", "veterans"]
+    "contact": {
+      "url": "https://www.miracleearfoundation.org/"
+    },
+    "source": {
+      "name": "Miracle-Ear Foundation",
+      "url": "https://www.miracleearfoundation.org/"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": "2026-12-14",
+      "note": "Official foundation site; capacity varies."
+    },
+    "tags": [
+      "hearing",
+      "hearing aid",
+      "financial help",
+      "children",
+      "veterans"
+    ]
   },
   {
     "id": "ssa-disability",
@@ -366,7 +788,12 @@
     "category": "benefits",
     "summary": "The official starting point for disability benefits: who may qualify, how to apply, and what to expect.",
     "description": "The Social Security Administration administers SSDI for workers with a work history and Supplemental Security Income for people with limited income and resources. The site explains the medical and non-medical rules, the application, and appeal stages. Applications can be long and are frequently denied at first, so keep copies and file appeals on time.",
-    "services": ["SSDI application", "SSI application", "Appeals information", "Work incentives information"],
+    "services": [
+      "SSDI application",
+      "SSI application",
+      "Appeals information",
+      "Work incentives information"
+    ],
     "whoItHelps": "People who cannot work for a year or more because of a disability, and low-income people with disabilities.",
     "cost": "Free to apply",
     "costLevel": "varies",
@@ -374,10 +801,32 @@
     "geography": "United States",
     "states": [],
     "access": "Check the official site, then apply online or by phone at 1-800-772-1213. Consider a benefits counselor or disability rights agency for help.",
-    "contact": { "url": "https://www.ssa.gov/disability/", "phone": "1-800-772-1213" },
-    "source": { "name": "Social Security Administration", "url": "https://www.ssa.gov/disability/" },
-    "verification": { "level": "official", "checkedAt": null, "note": "Official federal site; automated check was blocked. Confirm in a browser." },
-    "tags": ["benefits", "disability", "SSDI", "SSI", "income", "appeal"]
+    "contact": {
+      "url": "https://www.ssa.gov/disability/",
+      "phone": "1-800-772-1213"
+    },
+    "source": {
+      "name": "Social Security Administration",
+      "url": "https://www.ssa.gov/disability/"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": null,
+      "note": "Official federal site; automated check was blocked. Confirm in a browser.",
+      "urlCheck": {
+        "at": "2026-12-15",
+        "status": "error",
+        "finalUrl": "https://www.ssa.gov/disability/"
+      }
+    },
+    "tags": [
+      "benefits",
+      "disability",
+      "SSDI",
+      "SSI",
+      "income",
+      "appeal"
+    ]
   },
   {
     "id": "usa-gov-benefits",
@@ -385,7 +834,11 @@
     "category": "benefits",
     "summary": "The official US government gateway to benefits, grants, housing, food, health and disability programs.",
     "description": "USA.gov organizes federal and state benefit programs in one place, including disability, food, housing, health care, and financial help. It is a starting point, not an eligibility decision. Each linked program has its own rules and application.",
-    "services": ["Benefit program directory", "Government service information", "Links to state programs"],
+    "services": [
+      "Benefit program directory",
+      "Government service information",
+      "Links to state programs"
+    ],
     "whoItHelps": "Anyone trying to find government assistance they may qualify for.",
     "cost": "Free",
     "costLevel": "free",
@@ -393,10 +846,26 @@
     "geography": "United States",
     "states": [],
     "access": "Start with the benefits section and follow links to the agency that runs each program.",
-    "contact": { "url": "https://www.usa.gov/benefits" },
-    "source": { "name": "USA.gov", "url": "https://www.usa.gov/benefits" },
-    "verification": { "level": "official", "checkedAt": "2026-12-14", "note": "Official federal portal." },
-    "tags": ["benefits", "government", "grants", "housing", "food", "disability"]
+    "contact": {
+      "url": "https://www.usa.gov/benefits"
+    },
+    "source": {
+      "name": "USA.gov",
+      "url": "https://www.usa.gov/benefits"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": "2026-12-14",
+      "note": "Official federal portal."
+    },
+    "tags": [
+      "benefits",
+      "government",
+      "grants",
+      "housing",
+      "food",
+      "disability"
+    ]
   },
   {
     "id": "benefitscheckup",
@@ -404,7 +873,11 @@
     "category": "benefits",
     "summary": "A free screening tool that suggests benefits for older adults and people with disabilities based on a short questionnaire.",
     "description": "BenefitsCheckUp from the National Council on Aging asks about age, location, income and needs, then lists programs that may help with prescriptions, food, utilities, health care and housing. It is a screening, not an application or a guarantee.",
-    "services": ["Benefit screening", "Prescription help", "Food, utility and health program suggestions"],
+    "services": [
+      "Benefit screening",
+      "Prescription help",
+      "Food, utility and health program suggestions"
+    ],
     "whoItHelps": "Older adults, people with disabilities, and caregivers looking for programs they may have missed.",
     "cost": "Free",
     "costLevel": "free",
@@ -412,10 +885,26 @@
     "geography": "United States",
     "states": [],
     "access": "Complete the short screening at benefitscheckup.org and keep the results list.",
-    "contact": { "url": "https://benefitscheckup.org/" },
-    "source": { "name": "National Council on Aging", "url": "https://benefitscheckup.org/" },
-    "verification": { "level": "official", "checkedAt": "2026-12-14", "note": "Official nonprofit screening tool." },
-    "tags": ["benefits", "screening", "older adults", "disability", "prescription", "food"]
+    "contact": {
+      "url": "https://benefitscheckup.org/"
+    },
+    "source": {
+      "name": "National Council on Aging",
+      "url": "https://benefitscheckup.org/"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": "2026-12-14",
+      "note": "Official nonprofit screening tool."
+    },
+    "tags": [
+      "benefits",
+      "screening",
+      "older adults",
+      "disability",
+      "prescription",
+      "food"
+    ]
   },
   {
     "id": "liheap",
@@ -423,7 +912,11 @@
     "category": "food-utilities",
     "summary": "Federal energy assistance for heating, cooling, and energy bills, administered by states and tribes.",
     "description": "The Low Income Home Energy Assistance Program helps households pay heating and cooling bills, supports weatherization in some cases, and can provide crisis help if service is about to be shut off. Each state sets income limits and application rules.",
-    "services": ["Heating and cooling bill assistance", "Energy crisis assistance", "Some weatherization support"],
+    "services": [
+      "Heating and cooling bill assistance",
+      "Energy crisis assistance",
+      "Some weatherization support"
+    ],
     "whoItHelps": "Low-income households, including those with older adults, children and people with disabilities.",
     "cost": "Assistance based on income",
     "costLevel": "varies",
@@ -431,10 +924,26 @@
     "geography": "United States",
     "states": [],
     "access": "Find the state agency on the official page (or call 211) and apply before a shutoff notice if possible.",
-    "contact": { "url": "https://www.acf.hhs.gov/ocs/programs/liheap" },
-    "source": { "name": "Administration for Children and Families", "url": "https://www.acf.hhs.gov/ocs/programs/liheap" },
-    "verification": { "level": "official", "checkedAt": "2026-12-14", "note": "Official federal program page; state rules apply." },
-    "tags": ["utilities", "energy", "heating", "electricity", "low income", "crisis"]
+    "contact": {
+      "url": "https://www.acf.hhs.gov/ocs/programs/liheap"
+    },
+    "source": {
+      "name": "Administration for Children and Families",
+      "url": "https://www.acf.hhs.gov/ocs/programs/liheap"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": "2026-12-14",
+      "note": "Official federal program page; state rules apply."
+    },
+    "tags": [
+      "utilities",
+      "energy",
+      "heating",
+      "electricity",
+      "low income",
+      "crisis"
+    ]
   },
   {
     "id": "snap",
@@ -442,7 +951,10 @@
     "category": "food-utilities",
     "summary": "The Supplemental Nutrition Assistance Program helps low-income households buy groceries.",
     "description": "SNAP provides monthly food benefits through an EBT card, administered by states. Many people with disabilities can apply, and some rules allow deductions for medical expenses. Application is through the state agency, often online.",
-    "services": ["Monthly grocery benefits", "State application through the USDA program"],
+    "services": [
+      "Monthly grocery benefits",
+      "State application through the USDA program"
+    ],
     "whoItHelps": "Low-income households, including people with disabilities and older adults.",
     "cost": "Benefit program",
     "costLevel": "varies",
@@ -450,10 +962,25 @@
     "geography": "United States",
     "states": [],
     "access": "Apply through your state SNAP agency or the federal SNAP site's state links.",
-    "contact": { "url": "https://www.fns.usda.gov/snap/ssi-combined-application" },
-    "source": { "name": "USDA Food and Nutrition Service", "url": "https://www.fns.usda.gov/snap/ssi-combined-application" },
-    "verification": { "level": "official", "checkedAt": "2026-12-14", "note": "Official federal page; state agencies process applications." },
-    "tags": ["food", "groceries", "low income", "benefits", "disability"]
+    "contact": {
+      "url": "https://www.fns.usda.gov/snap/ssi-combined-application"
+    },
+    "source": {
+      "name": "USDA Food and Nutrition Service",
+      "url": "https://www.fns.usda.gov/snap/ssi-combined-application"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": "2026-12-14",
+      "note": "Official federal page; state agencies process applications."
+    },
+    "tags": [
+      "food",
+      "groceries",
+      "low income",
+      "benefits",
+      "disability"
+    ]
   },
   {
     "id": "feeding-america",
@@ -461,7 +988,10 @@
     "category": "food-utilities",
     "summary": "Find a local food bank or pantry connected to the national Feeding America network.",
     "description": "Feeding America supports food banks across the country. The online finder takes a ZIP code and lists nearby pantries or meal programs. Each site sets its own hours and documentation rules. Many do not require proof of income.",
-    "services": ["Food bank locator", "Pantry and meal programs through member agencies"],
+    "services": [
+      "Food bank locator",
+      "Pantry and meal programs through member agencies"
+    ],
     "whoItHelps": "People facing food insecurity, including those waiting on benefits.",
     "cost": "Free",
     "costLevel": "free",
@@ -469,10 +999,25 @@
     "geography": "United States",
     "states": [],
     "access": "Enter a ZIP code on the official finder and call ahead for hours.",
-    "contact": { "url": "https://www.feedingamerica.org/" },
-    "source": { "name": "Feeding America", "url": "https://www.feedingamerica.org/" },
-    "verification": { "level": "official", "checkedAt": "2026-12-14", "note": "Official network site; individual pantries vary." },
-    "tags": ["food", "food bank", "pantry", "free", "low income"]
+    "contact": {
+      "url": "https://www.feedingamerica.org/"
+    },
+    "source": {
+      "name": "Feeding America",
+      "url": "https://www.feedingamerica.org/"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": "2026-12-14",
+      "note": "Official network site; individual pantries vary."
+    },
+    "tags": [
+      "food",
+      "food bank",
+      "pantry",
+      "free",
+      "low income"
+    ]
   },
   {
     "id": "hud-housing",
@@ -480,7 +1025,12 @@
     "category": "housing",
     "summary": "Federal housing information: rental assistance, fair housing, homelessness programs and housing counseling.",
     "description": "The Department of Housing and Urban Development links to public housing authorities, Section 8 vouchers, fair housing enforcement, homelessness services and counseling agencies. Waiting lists are common and often closed. For disability-specific housing, ask a housing counselor about supportive housing and reasonable accommodations.",
-    "services": ["Rental assistance information", "Fair housing complaints", "Housing counseling", "Homelessness programs"],
+    "services": [
+      "Rental assistance information",
+      "Fair housing complaints",
+      "Housing counseling",
+      "Homelessness programs"
+    ],
     "whoItHelps": "Low-income renters, people facing discrimination, people at risk of homelessness, and people with disabilities needing housing accommodations.",
     "cost": "Varies by program",
     "costLevel": "varies",
@@ -488,10 +1038,26 @@
     "geography": "United States",
     "states": [],
     "access": "Start with HUD's state information and local housing counseling agencies. For discrimination, file a fair housing complaint promptly.",
-    "contact": { "url": "https://www.hud.gov/" },
-    "source": { "name": "US Department of Housing and Urban Development", "url": "https://www.hud.gov/" },
-    "verification": { "level": "official", "checkedAt": "2026-12-14", "note": "Official federal site." },
-    "tags": ["housing", "rent", "section 8", "fair housing", "homelessness", "disability"]
+    "contact": {
+      "url": "https://www.hud.gov/"
+    },
+    "source": {
+      "name": "US Department of Housing and Urban Development",
+      "url": "https://www.hud.gov/"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": "2026-12-14",
+      "note": "Official federal site."
+    },
+    "tags": [
+      "housing",
+      "rent",
+      "section 8",
+      "fair housing",
+      "homelessness",
+      "disability"
+    ]
   },
   {
     "id": "eldercare-locator",
@@ -499,7 +1065,12 @@
     "category": "caregiving-aging",
     "summary": "A free national directory that connects older adults and caregivers to local Area Agencies on Aging services.",
     "description": "The Eldercare Locator, run by the Administration for Community Living, routes you to local agencies for meals, transportation, caregiver support, in-home help, insurance counseling and elder rights. It is useful even if you are under 65 but caring for someone older, or if you have an aging-related disability.",
-    "services": ["Local aging services", "Caregiver support", "Transportation and meals information", "Insurance counseling referrals"],
+    "services": [
+      "Local aging services",
+      "Caregiver support",
+      "Transportation and meals information",
+      "Insurance counseling referrals"
+    ],
     "whoItHelps": "Older adults, family caregivers, and people with disabilities seeking community services.",
     "cost": "Free",
     "costLevel": "free",
@@ -507,10 +1078,27 @@
     "geography": "United States",
     "states": [],
     "access": "Enter a ZIP code online or call 1-800-677-1116.",
-    "contact": { "url": "https://eldercare.acl.gov/", "phone": "1-800-677-1116" },
-    "source": { "name": "Administration for Community Living", "url": "https://eldercare.acl.gov/" },
-    "verification": { "level": "official", "checkedAt": "2026-12-14", "note": "Official federal locator." },
-    "tags": ["caregiver", "older adults", "transportation", "meals", "local services", "respite"]
+    "contact": {
+      "url": "https://eldercare.acl.gov/",
+      "phone": "1-800-677-1116"
+    },
+    "source": {
+      "name": "Administration for Community Living",
+      "url": "https://eldercare.acl.gov/"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": "2026-12-14",
+      "note": "Official federal locator."
+    },
+    "tags": [
+      "caregiver",
+      "older adults",
+      "transportation",
+      "meals",
+      "local services",
+      "respite"
+    ]
   },
   {
     "id": "acl-independent-living",
@@ -518,7 +1106,13 @@
     "category": "legal-rights",
     "summary": "Find local Centers for Independent Living: consumer-run organizations offering peer support, advocacy and independent-living skills.",
     "description": "The Administration for Community Living funds Centers for Independent Living across the US. CILs are run by people with disabilities and typically provide peer mentoring, information and referral, advocacy, independent-living skills training, and help with transitions. Services are usually free and do not require a diagnosis.",
-    "services": ["Peer support", "Advocacy", "Independent-living skills", "Information and referral", "Transition assistance"],
+    "services": [
+      "Peer support",
+      "Advocacy",
+      "Independent-living skills",
+      "Information and referral",
+      "Transition assistance"
+    ],
     "whoItHelps": "People with disabilities who want help living in the community on their own terms.",
     "cost": "Free for core services",
     "costLevel": "free",
@@ -526,10 +1120,25 @@
     "geography": "United States",
     "states": [],
     "access": "Use the ACL locator or search for a CIL in your city. Ask specifically what they can help with.",
-    "contact": { "url": "https://acl.gov/" },
-    "source": { "name": "Administration for Community Living", "url": "https://acl.gov/" },
-    "verification": { "level": "official", "checkedAt": "2026-12-14", "note": "Official federal program site; local CILs are independent." },
-    "tags": ["independent living", "advocacy", "peer support", "disability", "local"]
+    "contact": {
+      "url": "https://acl.gov/"
+    },
+    "source": {
+      "name": "Administration for Community Living",
+      "url": "https://acl.gov/"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": "2026-12-14",
+      "note": "Official federal program site; local CILs are independent."
+    },
+    "tags": [
+      "independent living",
+      "advocacy",
+      "peer support",
+      "disability",
+      "local"
+    ]
   },
   {
     "id": "ncil",
@@ -537,7 +1146,11 @@
     "category": "legal-rights",
     "summary": "The national membership organization for Centers for Independent Living, with advocacy and a CIL finder.",
     "description": "NCIL supports the independent living movement and provides advocacy resources, a CIL directory, and information on disability rights. It is useful if you want to find a CIL or understand community-based living issues.",
-    "services": ["CIL directory", "Advocacy resources", "Policy information"],
+    "services": [
+      "CIL directory",
+      "Advocacy resources",
+      "Policy information"
+    ],
     "whoItHelps": "People with disabilities seeking independent living support or advocacy.",
     "cost": "Free",
     "costLevel": "free",
@@ -545,10 +1158,24 @@
     "geography": "United States",
     "states": [],
     "access": "Use the site to find a CIL or advocacy resources.",
-    "contact": { "url": "https://ncil.org/" },
-    "source": { "name": "National Council on Independent Living", "url": "https://ncil.org/" },
-    "verification": { "level": "official", "checkedAt": "2026-12-14", "note": "Official nonprofit site." },
-    "tags": ["independent living", "advocacy", "CIL", "disability rights"]
+    "contact": {
+      "url": "https://ncil.org/"
+    },
+    "source": {
+      "name": "National Council on Independent Living",
+      "url": "https://ncil.org/"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": "2026-12-14",
+      "note": "Official nonprofit site."
+    },
+    "tags": [
+      "independent living",
+      "advocacy",
+      "CIL",
+      "disability rights"
+    ]
   },
   {
     "id": "ndrn",
@@ -556,7 +1183,12 @@
     "category": "legal-rights",
     "summary": "Find your state Protection & Advocacy agency for legal help with abuse, neglect, discrimination and rights violations.",
     "description": "The National Disability Rights Network represents the federally mandated Protection and Advocacy system. Each state has an agency that investigates abuse and neglect, advocates for rights, and provides legal representation in some cases. These agencies are independent of service providers and can be a lifeline when other systems fail.",
-    "services": ["Rights advocacy", "Investigation of abuse and neglect", "Legal representation in some cases", "Information and referral"],
+    "services": [
+      "Rights advocacy",
+      "Investigation of abuse and neglect",
+      "Legal representation in some cases",
+      "Information and referral"
+    ],
     "whoItHelps": "People with disabilities facing abuse, neglect, discrimination or blocked access to services.",
     "cost": "Free",
     "costLevel": "free",
@@ -564,10 +1196,26 @@
     "geography": "United States",
     "states": [],
     "access": "Use the NDRN directory to find your state agency and call to describe the problem.",
-    "contact": { "url": "https://ndrn.org/" },
-    "source": { "name": "National Disability Rights Network", "url": "https://ndrn.org/" },
-    "verification": { "level": "official", "checkedAt": "2026-12-14", "note": "Official network site; state agencies are independent." },
-    "tags": ["legal", "rights", "advocacy", "abuse", "discrimination", "protection and advocacy"]
+    "contact": {
+      "url": "https://ndrn.org/"
+    },
+    "source": {
+      "name": "National Disability Rights Network",
+      "url": "https://ndrn.org/"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": "2026-12-14",
+      "note": "Official network site; state agencies are independent."
+    },
+    "tags": [
+      "legal",
+      "rights",
+      "advocacy",
+      "abuse",
+      "discrimination",
+      "protection and advocacy"
+    ]
   },
   {
     "id": "vocational-rehabilitation",
@@ -575,7 +1223,12 @@
     "category": "employment",
     "summary": "Free state programs that can pay for training, equipment and job placement for people with disabilities.",
     "description": "Every state has a vocational rehabilitation agency funded under the Rehabilitation Services Administration. Services can include assessments, college or trade school, assistive technology, job coaching and placement. Eligibility usually requires a disability that affects employment and an ability to benefit from services. Waiting lists exist in some states.",
-    "services": ["Career counseling", "Training funding", "Assistive technology", "Job placement"],
+    "services": [
+      "Career counseling",
+      "Training funding",
+      "Assistive technology",
+      "Job placement"
+    ],
     "whoItHelps": "People with disabilities who want to work, change careers, or keep a job.",
     "cost": "Free if eligible",
     "costLevel": "free",
@@ -583,10 +1236,26 @@
     "geography": "United States",
     "states": [],
     "access": "Search for your state VR agency and request an intake appointment. Ask for accommodations for the meeting.",
-    "contact": { "url": "https://rsa.ed.gov/" },
-    "source": { "name": "Rehabilitation Services Administration", "url": "https://rsa.ed.gov/" },
-    "verification": { "level": "official", "checkedAt": "2026-12-14", "note": "Official federal site; each state runs its own agency." },
-    "tags": ["employment", "job", "training", "college", "assistive technology", "disability"]
+    "contact": {
+      "url": "https://rsa.ed.gov/"
+    },
+    "source": {
+      "name": "Rehabilitation Services Administration",
+      "url": "https://rsa.ed.gov/"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": "2026-12-14",
+      "note": "Official federal site; each state runs its own agency."
+    },
+    "tags": [
+      "employment",
+      "job",
+      "training",
+      "college",
+      "assistive technology",
+      "disability"
+    ]
   },
   {
     "id": "askjan",
@@ -594,7 +1263,11 @@
     "category": "employment",
     "summary": "Free expert advice on workplace accommodations for employees and employers.",
     "description": "JAN is a service of the US Department of Labor's Office of Disability Employment Policy. It offers one-on-one consultation, a searchable accommodation database, and practical ideas for specific limitations and jobs. It does not enforce the law, but it helps you build a realistic request.",
-    "services": ["Accommodation consultation", "Searchable database", "Sample request language"],
+    "services": [
+      "Accommodation consultation",
+      "Searchable database",
+      "Sample request language"
+    ],
     "whoItHelps": "Employees with disabilities, applicants, employers and HR staff.",
     "cost": "Free",
     "costLevel": "free",
@@ -602,10 +1275,25 @@
     "geography": "United States",
     "states": [],
     "access": "Search the database or contact JAN through the official site or phone line.",
-    "contact": { "url": "https://askjan.org/" },
-    "source": { "name": "US Department of Labor ODEP", "url": "https://askjan.org/" },
-    "verification": { "level": "official", "checkedAt": "2026-12-14", "note": "Official federal service site." },
-    "tags": ["employment", "accommodation", "work", "employer", "ADA"]
+    "contact": {
+      "url": "https://askjan.org/"
+    },
+    "source": {
+      "name": "US Department of Labor ODEP",
+      "url": "https://askjan.org/"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": "2026-12-14",
+      "note": "Official federal service site."
+    },
+    "tags": [
+      "employment",
+      "accommodation",
+      "work",
+      "employer",
+      "ADA"
+    ]
   },
   {
     "id": "at3-center",
@@ -613,7 +1301,12 @@
     "category": "equipment-funding",
     "summary": "Find your state's assistive technology program for device demonstrations, loans, reuse and funding help.",
     "description": "AT3 Center coordinates the Assistive Technology Act programs. Most states run device demonstration centers, short-term equipment loans, reuse programs and help with funding. Many also serve people of any age, not only through schools. This is one of the best first calls before buying an expensive device.",
-    "services": ["Device demonstration", "Equipment loans", "Reuse programs", "Funding assistance"],
+    "services": [
+      "Device demonstration",
+      "Equipment loans",
+      "Reuse programs",
+      "Funding assistance"
+    ],
     "whoItHelps": "People with disabilities, older adults, caregivers and families who need equipment or want to try before buying.",
     "cost": "Free or low cost",
     "costLevel": "free",
@@ -621,10 +1314,26 @@
     "geography": "United States",
     "states": [],
     "access": "Use the AT3 Center state program directory, then call your state program.",
-    "contact": { "url": "https://at3center.net/" },
-    "source": { "name": "AT3 Center", "url": "https://at3center.net/" },
-    "verification": { "level": "official", "checkedAt": "2026-12-14", "note": "Official technical assistance center; state programs are independent." },
-    "tags": ["assistive technology", "equipment", "loan", "reuse", "funding", "demo"]
+    "contact": {
+      "url": "https://at3center.net/"
+    },
+    "source": {
+      "name": "AT3 Center",
+      "url": "https://at3center.net/"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": "2026-12-14",
+      "note": "Official technical assistance center; state programs are independent."
+    },
+    "tags": [
+      "assistive technology",
+      "equipment",
+      "loan",
+      "reuse",
+      "funding",
+      "demo"
+    ]
   },
   {
     "id": "ada-transportation",
@@ -632,7 +1341,11 @@
     "category": "transportation",
     "summary": "Official information about accessible public transit, paratransit and disability rights in transportation.",
     "description": "The Americans with Disabilities Act covers public transit, paratransit and many private transportation services. ADA.gov explains rights and how to file complaints. Paratransit eligibility, booking rules and fares are set by your local transit agency, so you will need to contact them to apply.",
-    "services": ["Rights information", "Complaint process", "Links to transit standards"],
+    "services": [
+      "Rights information",
+      "Complaint process",
+      "Links to transit standards"
+    ],
     "whoItHelps": "People who cannot use fixed-route transit because of a disability, and anyone facing inaccessible transportation.",
     "cost": "Fare set by transit agency",
     "costLevel": "varies",
@@ -640,10 +1353,26 @@
     "geography": "United States",
     "states": [],
     "access": "Read the ADA transportation guidance, then contact your local transit agency's paratransit office.",
-    "contact": { "url": "https://www.ada.gov/" },
-    "source": { "name": "US Department of Justice", "url": "https://www.ada.gov/" },
-    "verification": { "level": "official", "checkedAt": "2026-12-14", "note": "Official civil-rights site; local transit details are separate." },
-    "tags": ["transportation", "paratransit", "bus", "ADA", "rights", "complaint"]
+    "contact": {
+      "url": "https://www.ada.gov/"
+    },
+    "source": {
+      "name": "US Department of Justice",
+      "url": "https://www.ada.gov/"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": "2026-12-14",
+      "note": "Official civil-rights site; local transit details are separate."
+    },
+    "tags": [
+      "transportation",
+      "paratransit",
+      "bus",
+      "ADA",
+      "rights",
+      "complaint"
+    ]
   },
   {
     "id": "medicare-transportation",
@@ -651,7 +1380,11 @@
     "category": "transportation",
     "summary": "What Medicare does and does not cover for rides to medical care, plus how to check your plan.",
     "description": "Original Medicare generally does not cover routine rides to appointments, but does cover ambulance services when medically necessary, and some Medicare Advantage plans offer extra transportation benefits. Medicaid often covers non-emergency medical transportation. Always check your specific plan before arranging a ride.",
-    "services": ["Ambulance coverage information", "Plan-specific transportation benefits", "Links to coverage details"],
+    "services": [
+      "Ambulance coverage information",
+      "Plan-specific transportation benefits",
+      "Links to coverage details"
+    ],
     "whoItHelps": "Medicare beneficiaries who need help getting to medical appointments.",
     "cost": "Coverage and copays depend on the service and plan",
     "costLevel": "insurance",
@@ -659,10 +1392,25 @@
     "geography": "United States",
     "states": [],
     "access": "Read the ambulance coverage page and call your plan to ask about ride benefits. Also ask your clinic's social worker.",
-    "contact": { "url": "https://www.medicare.gov/coverage/ambulance-services" },
-    "source": { "name": "Medicare.gov", "url": "https://www.medicare.gov/" },
-    "verification": { "level": "official", "checkedAt": "2026-12-14", "note": "Official federal site; plan benefits differ." },
-    "tags": ["transportation", "medical rides", "ambulance", "medicare", "insurance"]
+    "contact": {
+      "url": "https://www.medicare.gov/coverage/ambulance-services"
+    },
+    "source": {
+      "name": "Medicare.gov",
+      "url": "https://www.medicare.gov/"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": "2026-12-14",
+      "note": "Official federal site; plan benefits differ."
+    },
+    "tags": [
+      "transportation",
+      "medical rides",
+      "ambulance",
+      "medicare",
+      "insurance"
+    ]
   },
   {
     "id": "easterseals",
@@ -670,7 +1418,12 @@
     "category": "caregiving-aging",
     "summary": "A national disability nonprofit with local affiliates offering services that vary by community.",
     "description": "Easterseals affiliates provide services such as adult day programs, employment support, therapy, respite and assistive technology, depending on location. Services and eligibility differ widely, so use the locator and call your local affiliate. Do not assume a specific program exists nearby.",
-    "services": ["Local disability services", "Employment support", "Respite and adult day programs at some affiliates", "Assistive technology at some sites"],
+    "services": [
+      "Local disability services",
+      "Employment support",
+      "Respite and adult day programs at some affiliates",
+      "Assistive technology at some sites"
+    ],
     "whoItHelps": "People with disabilities, older adults and caregivers, depending on the local affiliate.",
     "cost": "Varies; some services are funded, some are fee-based",
     "costLevel": "varies",
@@ -678,10 +1431,26 @@
     "geography": "United States",
     "states": [],
     "access": "Use the affiliate locator and ask what is actually available in your area.",
-    "contact": { "url": "https://www.easterseals.com/" },
-    "source": { "name": "Easterseals", "url": "https://www.easterseals.com/" },
-    "verification": { "level": "directory", "checkedAt": "2026-12-14", "note": "Official nonprofit site; local services vary and are not confirmed here." },
-    "tags": ["services", "caregiver", "respite", "employment", "adult day", "local"]
+    "contact": {
+      "url": "https://www.easterseals.com/"
+    },
+    "source": {
+      "name": "Easterseals",
+      "url": "https://www.easterseals.com/"
+    },
+    "verification": {
+      "level": "directory",
+      "checkedAt": "2026-12-14",
+      "note": "Official nonprofit site; local services vary and are not confirmed here."
+    },
+    "tags": [
+      "services",
+      "caregiver",
+      "respite",
+      "employment",
+      "adult day",
+      "local"
+    ]
   },
   {
     "id": "mda-care",
@@ -689,7 +1458,12 @@
     "category": "healthcare",
     "summary": "Care center network, information and some financial assistance for neuromuscular diseases.",
     "description": "MDA supports care centers, disease information, summer camps and some assistance programs for people with muscular dystrophy, ALS and related neuromuscular conditions. Programs and grant availability change, so check the current offerings and eligibility.",
-    "services": ["Care center network", "Disease information", "Summer camp and family programs", "Limited financial assistance"],
+    "services": [
+      "Care center network",
+      "Disease information",
+      "Summer camp and family programs",
+      "Limited financial assistance"
+    ],
     "whoItHelps": "People with neuromuscular diseases and their families.",
     "cost": "Information is free; assistance depends on program",
     "costLevel": "varies",
@@ -697,10 +1471,25 @@
     "geography": "United States",
     "states": [],
     "access": "Use the care center locator and check the current assistance programs.",
-    "contact": { "url": "https://www.mda.org/" },
-    "source": { "name": "Muscular Dystrophy Association", "url": "https://www.mda.org/" },
-    "verification": { "level": "official", "checkedAt": "2026-12-14", "note": "Official nonprofit site; programs change." },
-    "tags": ["neuromuscular", "care center", "financial aid", "family", "camp"]
+    "contact": {
+      "url": "https://www.mda.org/"
+    },
+    "source": {
+      "name": "Muscular Dystrophy Association",
+      "url": "https://www.mda.org/"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": "2026-12-14",
+      "note": "Official nonprofit site; programs change."
+    },
+    "tags": [
+      "neuromuscular",
+      "care center",
+      "financial aid",
+      "family",
+      "camp"
+    ]
   },
   {
     "id": "nami",
@@ -708,7 +1497,11 @@
     "category": "mental-health",
     "summary": "Free peer support groups, education and helpline information for people affected by mental illness.",
     "description": "The National Alliance on Mental Illness runs support groups, family education and a help line that connects people to resources. Many groups are free and online. It is not a crisis line; use 988 for an immediate crisis.",
-    "services": ["Peer support groups", "Family education", "Resource information"],
+    "services": [
+      "Peer support groups",
+      "Family education",
+      "Resource information"
+    ],
     "whoItHelps": "People living with mental illness and their families.",
     "cost": "Free for many programs",
     "costLevel": "free",
@@ -716,10 +1509,24 @@
     "geography": "United States",
     "states": [],
     "access": "Find local or online groups on the official site. For crisis, call or text 988.",
-    "contact": { "url": "https://www.nami.org/" },
-    "source": { "name": "NAMI", "url": "https://www.nami.org/" },
-    "verification": { "level": "official", "checkedAt": "2026-12-14", "note": "Official nonprofit site." },
-    "tags": ["mental health", "support group", "family", "education"]
+    "contact": {
+      "url": "https://www.nami.org/"
+    },
+    "source": {
+      "name": "NAMI",
+      "url": "https://www.nami.org/"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": "2026-12-14",
+      "note": "Official nonprofit site."
+    },
+    "tags": [
+      "mental health",
+      "support group",
+      "family",
+      "education"
+    ]
   },
   {
     "id": "habitat-housing",
@@ -727,7 +1534,11 @@
     "category": "housing",
     "summary": "Home repair and construction programs in many communities, with local eligibility and availability.",
     "description": "Habitat for Humanity affiliates build and repair homes, and some run accessibility modification programs such as ramps and bathroom changes. Services differ enormously by local affiliate. Contact yours directly and ask specifically about repair or accessibility work.",
-    "services": ["Home repair at some affiliates", "Accessibility modifications at some affiliates", "Homeownership programs"],
+    "services": [
+      "Home repair at some affiliates",
+      "Accessibility modifications at some affiliates",
+      "Homeownership programs"
+    ],
     "whoItHelps": "Low-income homeowners and families, including people who need accessibility repairs.",
     "cost": "Varies; often affordable loans or volunteer labor",
     "costLevel": "varies",
@@ -735,10 +1546,25 @@
     "geography": "United States (locally organized)",
     "states": [],
     "access": "Find your local affiliate and ask what repair programs exist.",
-    "contact": { "url": "https://www.habitat.org/" },
-    "source": { "name": "Habitat for Humanity", "url": "https://www.habitat.org/" },
-    "verification": { "level": "directory", "checkedAt": "2026-12-14", "note": "Official nonprofit site; local services not confirmed." },
-    "tags": ["housing", "home repair", "ramp", "accessibility", "low income"]
+    "contact": {
+      "url": "https://www.habitat.org/"
+    },
+    "source": {
+      "name": "Habitat for Humanity",
+      "url": "https://www.habitat.org/"
+    },
+    "verification": {
+      "level": "directory",
+      "checkedAt": "2026-12-14",
+      "note": "Official nonprofit site; local services not confirmed."
+    },
+    "tags": [
+      "housing",
+      "home repair",
+      "ramp",
+      "accessibility",
+      "low income"
+    ]
   },
   {
     "id": "fodac",
@@ -746,17 +1572,39 @@
     "category": "equipment-funding",
     "summary": "A nonprofit that provides refurbished durable medical equipment, best known in Georgia with some wider shipping options.",
     "description": "Friends of Disabled Adults and Children collects, refurbishes and distributes wheelchairs, walkers, beds and other home medical equipment at low or no cost. Service area and shipping options change, so check your eligibility before making the trip.",
-    "services": ["Refurbished wheelchairs and walkers", "Home medical equipment", "Repair at some locations"],
+    "services": [
+      "Refurbished wheelchairs and walkers",
+      "Home medical equipment",
+      "Repair at some locations"
+    ],
     "whoItHelps": "People who need mobility or home medical equipment and cannot afford new devices.",
     "cost": "Low cost or donation if eligible",
     "costLevel": "varies",
     "eligibility": "Depends on location and need; equipment availability varies.",
     "geography": "United States (Georgia-based; check current reach)",
-    "states": ["GA"],
+    "states": [
+      "GA"
+    ],
     "access": "Check the official site for equipment and service area, then call.",
-    "contact": { "url": "https://www.fodac.org/" },
-    "source": { "name": "FODAC", "url": "https://www.fodac.org/" },
-    "verification": { "level": "official", "checkedAt": "2026-12-14", "note": "Official nonprofit site; equipment availability changes." },
-    "tags": ["wheelchair", "equipment", "reuse", "mobility", "georgia", "low cost"]
+    "contact": {
+      "url": "https://www.fodac.org/"
+    },
+    "source": {
+      "name": "FODAC",
+      "url": "https://www.fodac.org/"
+    },
+    "verification": {
+      "level": "official",
+      "checkedAt": "2026-12-14",
+      "note": "Official nonprofit site; equipment availability changes."
+    },
+    "tags": [
+      "wheelchair",
+      "equipment",
+      "reuse",
+      "mobility",
+      "georgia",
+      "low cost"
+    ]
   }
 ]
