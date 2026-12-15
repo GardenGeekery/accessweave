@@ -13,6 +13,64 @@ const SECURITY_HEADERS = {
 };
 
 const PROBLEMS = new Set(['outdated', 'wrong-url', 'wrong-details', 'closed', 'accessibility', 'other']);
+const REPORT_STATUSES = new Set(['open', 'reviewed', 'resolved', 'dismissed']);
+
+/** Constant-time string comparison (length-normalized). */
+function tokenEquals(a, b) {
+  const sa = String(a || ''); const sb = String(b || '');
+  let diff = sa.length ^ sb.length;
+  const len = Math.max(sa.length, sb.length);
+  for (let i = 0; i < len; i++) diff |= (sa.charCodeAt(i) || 0) ^ (sb.charCodeAt(i) || 0);
+  return diff === 0 && sa.length > 0;
+}
+
+/** Gate for admin routes. 503 when ADMIN_TOKEN is not configured, 401 on mismatch. */
+function requireAdmin(request, env) {
+  if (!env.ADMIN_TOKEN) return fail(503, 'admin_not_configured', 'Admin access is not configured on this deployment.');
+  const header = request.headers.get('authorization') || '';
+  const bearer = header.toLowerCase().startsWith('bearer ') ? header.slice(7).trim() : '';
+  const provided = bearer || request.headers.get('x-admin-token') || '';
+  if (!tokenEquals(provided, env.ADMIN_TOKEN)) return fail(401, 'unauthorized', 'Invalid admin token.');
+  return null;
+}
+
+async function handleAdminList(request, env, url) {
+  const denied = requireAdmin(request, env);
+  if (denied) return denied;
+  if (!env.DB) return fail(503, 'database_unavailable', 'The reports database is not bound.');
+  const status = url.searchParams.get('status') || 'open';
+  if (!REPORT_STATUSES.has(status)) return fail(400, 'invalid_status', 'Status must be one of: open, reviewed, resolved, dismissed.');
+  const limit = Math.min(200, Math.max(1, Number.parseInt(url.searchParams.get('limit') || '50', 10) || 50));
+  try {
+    const { results } = await env.DB.prepare(
+      'SELECT id, resource_id, resource_name, problem, details, email, status, created_at FROM resource_reports WHERE status = ? ORDER BY created_at DESC LIMIT ?',
+    ).bind(status, limit).all();
+    return json({ reports: results || [], status, count: (results || []).length });
+  } catch {
+    return fail(503, 'database_unavailable', 'The reports table is unavailable (migration 0004_resource_reports may not be applied).');
+  }
+}
+
+async function handleAdminUpdate(request, env, reportId) {
+  const denied = requireAdmin(request, env);
+  if (denied) return denied;
+  if (!env.DB) return fail(503, 'database_unavailable', 'The reports database is not bound.');
+  const contentType = request.headers.get('content-type') || '';
+  if (!/^application\/json\b/i.test(contentType)) return fail(415, 'unsupported_media_type', 'Send JSON.');
+  let body;
+  try { body = JSON.parse(await request.text()); } catch { return fail(400, 'invalid_json', 'That update was not valid JSON.'); }
+  const status = String((body && body.status) || '').trim();
+  if (!REPORT_STATUSES.has(status)) return fail(400, 'invalid_status', 'Status must be one of: open, reviewed, resolved, dismissed.');
+  try {
+    const res = await env.DB.prepare('UPDATE resource_reports SET status = ? WHERE id = ?').bind(status, reportId).run();
+    const changes = res && res.meta ? Number(res.meta.changes || 0) : 0;
+    if (!changes) return fail(404, 'not_found', 'No such report.');
+    const row = await env.DB.prepare('SELECT id, resource_id, resource_name, problem, details, email, status, created_at FROM resource_reports WHERE id = ?').bind(reportId).first();
+    return json({ ok: true, report: row || null });
+  } catch {
+    return fail(503, 'database_unavailable', 'The reports table is unavailable (migration 0004_resource_reports may not be applied).');
+  }
+}
 const MAX_BODY_BYTES = 12_000;
 
 function json(data, status = 200) {
@@ -120,6 +178,17 @@ export default {
     if (url.pathname === '/api/report') {
       if (request.method !== 'POST') return fail(405, 'method_not_allowed', 'Use POST.');
       return handleReport(request, env);
+    }
+
+    if (url.pathname === '/api/admin/reports') {
+      if (request.method !== 'GET') return fail(405, 'method_not_allowed', 'Use GET.');
+      return handleAdminList(request, env, url);
+    }
+
+    const adminReportMatch = url.pathname.match(/^\/api\/admin\/reports\/([^/]+)$/);
+    if (adminReportMatch) {
+      if (request.method !== 'PATCH') return fail(405, 'method_not_allowed', 'Use PATCH.');
+      return handleAdminUpdate(request, env, decodeURIComponent(adminReportMatch[1]));
     }
 
     if (url.pathname.startsWith('/api/')) {
